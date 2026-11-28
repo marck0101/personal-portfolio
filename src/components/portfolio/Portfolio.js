@@ -1,11 +1,30 @@
-import React from "react";
+import React, { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import PortfolioBlock from "./PortfolioBlock";
 import { info } from "../../info/Info";
 import { Helmet } from "react-helmet-async";
 import Style from "./Portfolio.module.scss";
 import ServiceLinks from "../services/ServiceLinks";
 
+// Numa SPA o navegador não rola até #id quando a rota monta: faz isso aqui.
+// Sem hash, não faz nada. Com hash de cartão que não existe, também não.
+export function rolarParaHash(hash, doc = document) {
+  const id = decodeURIComponent((hash || "").replace(/^#/, ""));
+  if (!id) return false;
+  const alvo = doc.getElementById(id);
+  if (!alvo) return false;
+  alvo.scrollIntoView({ block: "start" });
+  return true;
+}
+
 export default function Portfolio() {
+  const { hash } = useLocation();
+  useEffect(() => {
+    if (!hash) return undefined;
+    // um tick depois do primeiro desenho, para o grid já existir
+    const t = setTimeout(() => rolarParaHash(hash), 0);
+    return () => clearTimeout(t);
+  }, [hash]);
   return (
     <>
       <Helmet>

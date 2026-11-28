@@ -2,11 +2,11 @@ import React from "react";
 import { FaRegImage } from "react-icons/fa";
 import Style from "./PortfolioBlock.module.scss";
 
-function PortfolioBlock({ index, image, live, source, encerrado, title, description, stack = [] }) {
+function PortfolioBlock({ id, index, image, live, source, encerrado, title, description, destaques = [], comoFoi = [], stack = [] }) {
   const fig = `fig. ${String(index).padStart(2, "0")}`;
 
   return (
-    <article className={Style.card}>
+    <article className={Style.card} id={id}>
       {image ? (
         <div className={Style.imageContainer}>
           <img
@@ -32,6 +32,27 @@ function PortfolioBlock({ index, image, live, source, encerrado, title, descript
         </p>
         <h2 className={Style.titulo}>{title}</h2>
         {description && <p className={Style.description}>{description}</p>}
+        {destaques.length > 0 && (
+          <ul className={Style.destaques}>
+            {destaques.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
+          </ul>
+        )}
+        {comoFoi.length > 0 && (
+          <div className={Style.comoFoi}>
+            <p className="rotulo">Como foi feito</p>
+            <ul>
+              {comoFoi.map((p) => (
+                <li key={p.href}>
+                  <a href={p.href} target="_blank" rel="noopener noreferrer">
+                    {p.text} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         <div className={Style.links}>
           {live && (

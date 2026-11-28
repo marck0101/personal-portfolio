@@ -40,8 +40,10 @@ function htmlProjetos() {
   return `<ul>${projetos
     .map(
       (p) =>
-        `<li><strong>${esc(p.title)}</strong>: ${esc(p.description)} (${esc(p.stack.join(", "))})${
+        `<li id="${esc(p.id)}"><strong>${esc(p.title)}</strong>: ${esc(p.description)} (${esc(p.stack.join(", "))})${
           p.live ? ` <a href="${esc(p.live)}">acessar</a>` : p.encerrado ? ` (site fora do ar)` : ""
+        }${(p.destaques || []).length ? `<ul>${p.destaques.map((d) => `<li>${esc(d)}</li>`).join("")}</ul>` : ""}${
+          (p.comoFoi || []).length ? `<p>Como foi feito: ${p.comoFoi.map((c) => `<a href="${esc(c.href)}">${esc(c.text)}</a>`).join(" · ")}</p>` : ""
         }</li>`
     )
     .join("")}</ul>`;
@@ -62,6 +64,11 @@ function htmlServico(s) {
       `<h2>${esc(s.results.title)}</h2><ul>${s.results.items
         .map((r) => `<li>${esc(r.segment)}: ${esc(r.value)} (${esc(r.detail)})</li>`)
         .join("")}</ul><p>${esc(s.results.note)}</p>`
+    );
+  }
+  if (s.catalogo) {
+    partes.push(
+      `<h2>${esc(s.catalogo.title)}</h2><ul>${s.catalogo.items.map((c) => `<li><a href="${esc(c.href)}">${esc(c.text)}</a></li>`).join("")}</ul>`
     );
   }
   if (s.certifications) partes.push(`<h2>Certificações</h2>${lista(s.certifications)}`);
@@ -93,7 +100,7 @@ const itemList = {
     position: i + 1,
     name: p.title,
     description: p.description,
-    url: p.live || `${SITE}/portfolio`,
+    url: p.live || `${SITE}/portfolio#${p.id}`,
   })),
 };
 
