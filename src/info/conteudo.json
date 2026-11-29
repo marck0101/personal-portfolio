@@ -191,7 +191,8 @@
       ],
       "live": "https://servicos.marck0101.com.br",
       "stack": ["Next.js", "React", "TypeScript", "Tailwind", "Vercel"],
-      "imagem": null
+      "imagem": "catalogo-servicos",
+      "alt": "Página inicial do catálogo de serviços: título \"O básico, bem feito e medido.\", botões de WhatsApp, e-mail e blog, e a lista dos nove serviços."
     },
     {
       "id": "landing-page",
@@ -204,7 +205,8 @@
       ],
       "live": "https://lp.marck0101.com.br",
       "stack": ["HTML", "CSS", "JavaScript", "GTM", "Clarity", "Netlify"],
-      "imagem": null
+      "imagem": "landing-page",
+      "alt": "Topo da landing page de gestão de tráfego pago: título \"Anúncio que você consegue medir, para negócios locais\", botões de WhatsApp e da oferta."
     },
     {
       "title": "Taís Regina Müller — Arquiteta",

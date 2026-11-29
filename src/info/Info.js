@@ -7,6 +7,8 @@ import VetImg from '../img/veterinaria-tamires.png'
 import NoiteADoisImg from '../img/noite-a-dois.png'
 import NextMoviesImg from '../img/next-movies.png'
 import JbImobiliariaImg from '../img/jb-imobiliaria.png'
+import CatalogoImg from '../img/catalogo-servicos.webp'
+import LandingImg from '../img/landing-page.webp'
 
 // Os TEXTOS ficam em conteudo.json (fonte única, também lida pelo pós-build
 // que gera o HTML de cada rota, o sitemap.xml e o llms.txt). Aqui só entram o
@@ -20,6 +22,8 @@ const IMAGENS = {
   'blog-marcos': BlogImg,
   'veterinaria-tamires': VetImg,
   'next-movies': NextMoviesImg,
+  'catalogo-servicos': CatalogoImg,
+  'landing-page': LandingImg,
 }
 
 const ICONES = {

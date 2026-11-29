@@ -2,7 +2,7 @@ import React from "react";
 import { FaRegImage } from "react-icons/fa";
 import Style from "./PortfolioBlock.module.scss";
 
-function PortfolioBlock({ id, index, image, live, source, encerrado, title, description, destaques = [], comoFoi = [], stack = [] }) {
+function PortfolioBlock({ id, alt, index, image, live, source, encerrado, title, description, destaques = [], comoFoi = [], stack = [] }) {
   const fig = `fig. ${String(index).padStart(2, "0")}`;
 
   return (
@@ -11,7 +11,7 @@ function PortfolioBlock({ id, index, image, live, source, encerrado, title, desc
         <div className={Style.imageContainer}>
           <img
             src={image}
-            alt={`Tela do projeto ${title}`}
+            alt={alt || `Tela do projeto ${title}`}
             className={Style.image}
             loading="lazy"
             width="559"
