@@ -166,6 +166,8 @@ info = {
 
 | # | Título | Live | Source | Imagem | Stack |
 |---|---|---|---|---|---|
+| 8 | Catálogo de serviços (`#catalogo-servicos`) | https://servicos.marck0101.com.br | — | placeholder | Next.js, React, TypeScript, Tailwind, Vercel (repo `marck0101/catalog0101`) |
+| 9 | Landing page (`#landing-page`) | https://lp.marck0101.com.br | — | placeholder | HTML/CSS/JS puros, GTM + Clarity com consentimento, Netlify (repo `marck0101/LP-marketing`) |
 | 0 | Noite a Dois | https://noite-a-dois.marck0101.com.br/ | — | ✅ `noite-a-dois.png` | HTML/CSS/JS puros, Vercel (repo `marck0101/Noite-a-dois`) |
 | 1 | Taís Regina Müller — Arquiteta | https://taismuller-arquiteta.netlify.app | — | ✅ `taismuller-arquiteta.png` | HTML, Tailwind (compilado), Netlify, GTM (repo `marck0101/portfolio-arquitetura`) |
 | 1b | JB Imobiliária | fora do ar desde 27/11/2026 (campo `encerrado`, sem link) | — | ✅ `jb-imobiliaria.png` (print de 2026-11-17) | Next.js 16, TypeScript, SEO/GEO, Vercel (repo `marck0101/front-jb-imobiliaria`) |
@@ -174,6 +176,8 @@ info = {
 | 4 | Site Institucional + Blog — Veterinária Tamires | fora do ar desde 27/11/2026 (hospedagem encerrada; campo `encerrado`, sem link) | — | ✅ `veterinaria-tamires.png` | PHP, MySQL, WordPress |
 | 5 | Next Movies | https://filmes-lancamentos-atualizados.netlify.app | — | ✅ `next-movies.png` (print de 2026-11-16) | React, API do TMDB, Netlify (repo `marck0101/my-portfolio`) |
 | ~~6~~ | ~~Lista de Tarefas com Autenticação~~ (oculto em 2026-11-16, comentado no `Info.js` e no `<noscript>`, removido do JSON-LD) | https://atual-lista-tarefas.netlify.app | — | `ToDoList.png` | React, Firebase, Firestore |
+
+**Âncoras (contrato com o catálogo):** cada cartão tem `id` no JSON (`catalogo-servicos`, `landing-page`, `blog`, `dashboard`, `veterinaria-tamires`, `jb-imobiliaria`, `tais`, `noite-a-dois`, `next-movies`). Não renomeie. Campos opcionais do cartão: `destaques[]` (lista) e `comoFoi[{text,href}]` (posts do blog, só publicados). Páginas de serviço aceitam `catalogo{title,items[{text,href}]}`.
 
 **Nota:** Nenhum projeto tem `source` (repositórios privados). Projetos com `image: null` exibem placeholder neutro ("imagem em breve"); sem `live` nem `source`, o card diz "Projeto interno, sem link público." Quando a imagem chegar: importar em `Info.js` e substituir `null` pela variável importada.
 

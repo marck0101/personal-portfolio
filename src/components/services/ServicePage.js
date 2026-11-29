@@ -123,6 +123,23 @@ export default function ServicePage({ service }) {
           </section>
         )}
 
+        {service.catalogo && (
+          <section className={Style.block} aria-labelledby={`catalogo-${service.path.slice(1)}`}>
+            <h2 className={Style.blockTitle} id={`catalogo-${service.path.slice(1)}`}>
+              {service.catalogo.title}
+            </h2>
+            <ul className={Style.projects}>
+              {service.catalogo.items.map((c) => (
+                <li key={c.href}>
+                  <a href={c.href} target="_blank" rel="noopener noreferrer" className={Style.projectName}>
+                    {c.text} ↗
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <section className={`${Style.block} ${Style.cta}`}>
           <h2 className={Style.blockTitle}>Quer conversar sobre o seu caso?</h2>
           <p className={Style.ctaText}>Respondo por WhatsApp, e-mail ou LinkedIn.</p>

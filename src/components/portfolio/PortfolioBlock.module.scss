@@ -1,4 +1,6 @@
 .card {
+  // Âncora (#id) com folga para o topo: o cartão não cola na borda ao rolar.
+  scroll-margin-top: 5rem;
   display: flex;
   flex-direction: column;
   height: 100%;
@@ -69,4 +71,29 @@
   font-weight: 400;
   font-size: var(--tam-pequeno);
   color: var(--texto-nota);
+}
+
+.destaques,
+.comoFoi ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: var(--tam-pequeno);
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+.comoFoi {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.5rem;
+
+  ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  li + li {
+    margin-top: 0.25rem;
+  }
 }

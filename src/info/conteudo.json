@@ -21,7 +21,7 @@
       "path": "/",
       "titulo": "Marcos Henrique Corrêa | Programador Full Stack e Gestor de Tráfego",
       "descricao": "Marcos Henrique Corrêa, programador full stack e gestor de tráfego (Google Ads, Meta Ads e LinkedIn Ads) em Santo Cristo, RS. React, Node.js, campanhas e rastreamento. Veja portfólio e blog.",
-      "atualizado": "2026-11-17"
+      "atualizado": "2026-11-28"
     },
     "sobre": {
       "path": "/about",
@@ -66,7 +66,7 @@
   "services": {
     "trafego": {
       "path": "/gestor-de-trafego",
-      "atualizado": "2026-11-16",
+      "atualizado": "2026-11-28",
       "seoTitle": "Marcos Henrique Corrêa | Gestor de Tráfego — Google Ads, Meta Ads e LinkedIn Ads",
       "seoDescription": "Marcos Henrique Corrêa, gestor de tráfego pago com mais de 3 anos em Google Ads, Meta Ads e LinkedIn Ads. Campanhas, rastreamento (GTM, CAPI) e dashboards com resultados reais.",
       "eyebrow": "Gestor de Tráfego",
@@ -111,6 +111,14 @@
         "LinkedIn Marketing Labs: Marketing Fundamentals e Estratégia de Marketing do LinkedIn."
       ],
       "related": { "to": "/programador", "text": "Também sou programador full stack" },
+      "catalogo": {
+        "title": "No catálogo de serviços",
+        "items": [
+          { "text": "Anúncios no Google e no Instagram (tráfego pago)", "href": "https://servicos.marck0101.com.br/servicos/trafego" },
+          { "text": "Medir de onde vêm os clientes (tagueamento)", "href": "https://servicos.marck0101.com.br/servicos/tagueamento" },
+          { "text": "Painel único com os números do negócio", "href": "https://servicos.marck0101.com.br/servicos/dashboard" }
+        ]
+      },
       "article": {
         "href": "https://blog.marck0101.com.br/blog/de-dev-a-gestor-de-trafego-como-o-codigo-virou-minha-maior-vantagem-no-marketing",
         "text": "Leia no blog: de dev a gestor de tráfego"
@@ -118,7 +126,7 @@
     },
     "programador": {
       "path": "/programador",
-      "atualizado": "2026-11-16",
+      "atualizado": "2026-11-28",
       "seoTitle": "Marcos Henrique Corrêa | Programador Full Stack — React, Node.js e TypeScript",
       "seoDescription": "Marcos Henrique Corrêa, programador full stack: sites, sistemas web, integrações com APIs e dashboards em React, Node.js, TypeScript, PostgreSQL e MongoDB.",
       "eyebrow": "Programador Full Stack",
@@ -149,6 +157,15 @@
         "more": { "to": "/portfolio", "text": "Ver todos os projetos" }
       },
       "related": { "to": "/gestor-de-trafego", "text": "Também sou gestor de tráfego" },
+      "catalogo": {
+        "title": "No catálogo de serviços",
+        "items": [
+          { "text": "Site rápido no celular", "href": "https://servicos.marck0101.com.br/servicos/performance" },
+          { "text": "Ser encontrado no Google e no ChatGPT (SEO/GEO)", "href": "https://servicos.marck0101.com.br/servicos/seo-geo" },
+          { "text": "Catálogo online para mandar no WhatsApp", "href": "https://servicos.marck0101.com.br/servicos/catalogo" },
+          { "text": "Painel único com os números do negócio", "href": "https://servicos.marck0101.com.br/servicos/dashboard" }
+        ]
+      },
       "article": { "href": "https://github.com/marck0101", "text": "Meu GitHub" }
     }
   },
@@ -162,10 +179,41 @@
 
   "portfolio": [
     {
+      "id": "catalogo-servicos",
+      "title": "Catálogo de serviços",
+      "description": "Site público com os serviços e produtos digitais para negócios locais, feito para ser mandado pelo WhatsApp e encontrado no Google.",
+      "destaques": [
+        "9 serviços e 4 produtos digitais, cada um com página própria.",
+        "Atendimento por cidade da região declarado nos dados estruturados (JSON-LD).",
+        "catalogo.json público, com o catálogo inteiro em formato de dados.",
+        "Prévia de link (Open Graph) com imagem própria, para o link ficar bonito no WhatsApp.",
+        "Botão Compartilhar que dispara o evento share no GA4."
+      ],
+      "live": "https://servicos.marck0101.com.br",
+      "stack": ["Next.js", "React", "TypeScript", "Tailwind", "Vercel"],
+      "imagem": "catalogo-servicos",
+      "alt": "Página inicial do catálogo de serviços: título \"O básico, bem feito e medido.\", botões de WhatsApp, e-mail e blog, e a lista dos nove serviços."
+    },
+    {
+      "id": "landing-page",
+      "title": "Landing page",
+      "description": "Página de destino das campanhas pagas de gestão de tráfego para negócios locais. O objetivo é um só: levar o visitante a pedir um pré-diagnóstico pelo WhatsApp. Estática, em HTML, CSS e JavaScript puros.",
+      "destaques": [
+        "Oferta em degraus, perguntas frequentes e dados estruturados.",
+        "Medição com GTM e Microsoft Clarity, que só carregam depois do aceite do visitante (Consent Mode v2).",
+        "Cada botão de WhatsApp leva um código de origem, para saber de onde veio o contato."
+      ],
+      "live": "https://lp.marck0101.com.br",
+      "stack": ["HTML", "CSS", "JavaScript", "GTM", "Clarity", "Netlify"],
+      "imagem": "landing-page",
+      "alt": "Topo da landing page de gestão de tráfego pago: título \"Anúncio que você consegue medir, para negócios locais\", botões de WhatsApp e da oferta."
+    },
+    {
       "title": "Taís Regina Müller — Arquiteta",
       "description": "Site para escritório de arquitetura com foco em neuroarquitetura: portfólio de obras, processo e contato. SEO local com página por cidade atendida, dados estruturados e GTM com consentimento (LGPD).",
       "live": "https://taismuller-arquiteta.netlify.app",
       "stack": ["HTML", "Tailwind", "SEO local"],
+      "id": "tais",
       "imagem": "taismuller-arquiteta"
     },
     {
@@ -173,6 +221,7 @@
       "description": "Site para imobiliária do noroeste do RS: vitrine com filtros, página própria para cada imóvel e atendimento pelo WhatsApp. SEO local e dados estruturados.",
       "encerrado": "Site fora do ar desde 11/2026. Fica aqui como registro do trabalho.",
       "stack": ["Next.js", "TypeScript", "SEO"],
+      "id": "jb-imobiliaria",
       "imagem": "jb-imobiliaria"
     },
     {
@@ -180,19 +229,35 @@
       "description": "Jogo web de verdade ou desafio para casais (+18) com 4 níveis, cronômetros e cartas personalizáveis. HTML, CSS e JavaScript puros, sem coleta de dados.",
       "live": "https://noite-a-dois.marck0101.com.br/",
       "stack": ["HTML", "CSS", "JavaScript"],
+      "id": "noite-a-dois",
       "imagem": "noite-a-dois"
     },
     {
       "title": "Dashboard de Marketing Integrado",
       "description": "Painel próprio que junta as APIs do Meta Ads, Google Ads e LinkedIn. Substituiu ferramentas pagas de BI.",
       "stack": ["React", "Node.js", "PostgreSQL"],
+      "id": "dashboard",
+      "comoFoi": [
+        { "text": "Dashboards com IA: funcionar não é estar pronto", "href": "https://blog.marck0101.com.br/blog/dashboards-com-ia-checklist-seguranca-ux" }
+      ],
       "imagem": "sistema-dash-gh"
     },
     {
       "title": "Blog — Marcos Henrique Corrêa",
-      "description": "Blog pessoal com conteúdo sobre desenvolvimento, marketing digital e gestão de tráfego pago.",
+      "description": "Blog pessoal com conteúdo sobre desenvolvimento, marketing digital e gestão de tráfego pago. Por trás dele há um painel administrativo próprio e dois repositórios separados: o front e o back.",
+      "destaques": [
+        "Painel admin: cockpit com o que fazer hoje, calendário de publicações, seasons (séries de posts), newsletter e envios, sugestões de pauta e lixeira.",
+        "SEO e GEO: FAQ em cada artigo, resposta direta no topo e dados estruturados em JSON-LD.",
+        "Front e back em repositórios separados, cada um com testes e deploy próprios."
+      ],
       "live": "https://blog.marck0101.com.br/blog",
       "stack": ["React", "Node.js", "MongoDB"],
+      "id": "blog",
+      "comoFoi": [
+        { "text": "Monólito ou dois repositórios? Por que separei front e back do zero", "href": "https://blog.marck0101.com.br/blog/monolito-ou-dois-repositorios-por-que-separei-front-e-back-do-zero" },
+        { "text": "Do zero ao ar: DNS, versionamento e deploy", "href": "https://blog.marck0101.com.br/blog/do-zero-ao-ar-dns-versionamento-deploy" },
+        { "text": "Blog rápido e seguro: auditoria e roteiro de monitoramento", "href": "https://blog.marck0101.com.br/blog/blog-rapido-e-seguro-auditoria-e-roteiro-de-monitoramento" }
+      ],
       "imagem": "blog-marcos"
     },
     {
@@ -200,6 +265,7 @@
       "description": "Site e blog para médica veterinária com foco em conteúdo educativo e autoridade. PHP, MySQL e hospedagem InfinityFree.",
       "encerrado": "Site fora do ar: a hospedagem foi encerrada. Fica aqui como registro do trabalho.",
       "stack": ["PHP", "MySQL", "WordPress"],
+      "id": "veterinaria-tamires",
       "imagem": "veterinaria-tamires"
     },
     {
@@ -207,6 +273,7 @@
       "description": "Catálogo de filmes com filtro por período, gênero e nota. Capas com duração, direção e classificação; trailer, elenco e onde assistir.",
       "live": "https://filmes-lancamentos-atualizados.netlify.app",
       "stack": ["React", "API do TMDB"],
+      "id": "next-movies",
       "imagem": "next-movies"
     },
     {
