@@ -9,8 +9,8 @@
   "githubUrl": "https://github.com/marck0101",
   "linkedinUrl": "https://www.linkedin.com/in/marcos-henrique-corrêa-618392209/",
   "email": "marck.mhc@gmail.com",
-  "whatsapp": "5555963370494",
-  "telefoneExibicao": "(55) 96337-0494",
+  "whatsapp": "5555996337049",
+  "telefoneExibicao": "(55) 99633-7049",
   "location": "Santo Cristo, RS",
   "position": "Programador full stack e gestor de tráfego",
   "tagline": "O básico, bem feito e medido.",
@@ -45,7 +45,7 @@
   ],
 
   "socials": [
-    { "label": "whatsapp", "link": "https://wa.me/5555963370494?text=Ol%C3%A1%2C+vim+atrav%C3%A9s+do+seu+portf%C3%B3lio" },
+    { "label": "whatsapp", "link": "https://wa.me/{whatsapp}?text=Ol%C3%A1%2C+vim+atrav%C3%A9s+do+seu+portf%C3%B3lio" },
     { "label": "Github", "link": "https://github.com/marck0101" },
     { "label": "LinkedIn", "link": "https://www.linkedin.com/in/marcos-henrique-corrêa-618392209/" }
   ],

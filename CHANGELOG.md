@@ -1,5 +1,11 @@
 # Changelog
 
+## 29/11/2026 · correção do número de WhatsApp
+
+- Número correto: 5555996337049, exibido como (55) 99633-7049 (antes estava 5555963370494, errado).
+- `conteudo.json` (`whatsapp`) é a fonte única: o link social do WhatsApp usa o marcador `{whatsapp}`, trocado em `src/info/Info.js`. O JSON-LD estático de `public/index.html` foi corrigido para +55 55 99633-7049.
+- Teste de guarda: `src/info/whatsapp.test.js` (número, link, ausência do número antigo em src/ e public/, JSON-LD igual ao JSON).
+
 ## 28/11/2026 · P-18 · integração dos sites (portfólio, blog e catálogo)
 
 - `/portfolio`: dois cartões novos, **Catálogo de serviços** (servicos.marck0101.com.br) e **Landing page** (lp.marck0101.com.br). Com capa em WebP (1280x800, print do site no ar, sem banner de cookies) e alt próprio (campo `alt` no JSON).

@@ -34,7 +34,12 @@ const ICONES = {
 
 export const info = {
   ...conteudo,
-  socials: conteudo.socials.map((s) => ({ ...s, icon: ICONES[s.label] })),
+  // O link do WhatsApp usa o marcador {whatsapp}, trocado pelo número único do JSON
+  socials: conteudo.socials.map((s) => ({
+    ...s,
+    link: s.link.replace('{whatsapp}', conteudo.whatsapp),
+    icon: ICONES[s.label],
+  })),
   // Projeto com "oculto": true no JSON não aparece em lugar nenhum
   portfolio: conteudo.portfolio
     .filter((p) => !p.oculto)
