@@ -43,7 +43,7 @@ export default function Footer() {
         </ul>
       </div>
       <p className={`rotulo ${Style.copy}`}>
-        © {new Date().getFullYear()} · {info.fullName} · {info.location}
+        © {new Date().getFullYear()} · {info.fullName} · {info.areaAtuacao}
       </p>
     </footer>
   );

@@ -23,7 +23,8 @@ const RAIZ = path.join(__dirname, "..");
 const BUILD = path.join(RAIZ, "build");
 const C = JSON.parse(fs.readFileSync(path.join(RAIZ, "src", "info", "conteudo.json"), "utf8"));
 const SITE = C.site;
-const ID_PESSOA = `${SITE}/#person`;
+// Pessoa, negócio e Service (provider = #negocio) vêm da entidade única
+const { PERSON_ID: ID_PESSOA, servicoSchema } = require("./entidade");
 
 const esc = (t) =>
   String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -103,26 +104,6 @@ const itemList = {
     url: p.live || `${SITE}/portfolio#${p.id}`,
   })),
 };
-
-function servicoSchema(s, tipo) {
-  return {
-    "@type": "Service",
-    "@id": `${SITE}${s.path}#servico`,
-    name: s.eyebrow,
-    serviceType: tipo,
-    description: s.seoDescription,
-    provider: { "@id": ID_PESSOA },
-    areaServed: [
-      { "@type": "State", name: "Rio Grande do Sul" },
-      { "@type": "Country", name: "Brasil" },
-    ],
-    availableChannel: {
-      "@type": "ServiceChannel",
-      serviceUrl: `${SITE}${s.path}`,
-      availableLanguage: "Portuguese",
-    },
-  };
-}
 
 const ROTAS = [
   {
