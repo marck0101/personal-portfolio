@@ -11,7 +11,7 @@
   "email": "marck.mhc@gmail.com",
   "whatsapp": "5555996337049",
   "telefoneExibicao": "(55) 99633-7049",
-  "location": "Santo Cristo, RS",
+  "location": "Santa Rosa/RS e região",
   "areaAtuacao": "Santa Rosa/RS e região noroeste, atendimento em todo o Brasil",
   "position": "Programador full stack e gestor de tráfego",
   "tagline": "O básico, bem feito e medido.",
@@ -21,13 +21,13 @@
     "inicio": {
       "path": "/",
       "titulo": "Marcos Henrique Corrêa | Programador Full Stack e Gestor de Tráfego",
-      "descricao": "Marcos Henrique Corrêa, programador full stack e gestor de tráfego (Google Ads, Meta Ads e LinkedIn Ads) em Santo Cristo, RS. React, Node.js, campanhas e rastreamento. Veja portfólio e blog.",
+      "descricao": "Marcos Henrique Corrêa, programador full stack e gestor de tráfego (Google, Meta e LinkedIn Ads). Atendo Santa Rosa/RS, região noroeste e todo o Brasil.",
       "atualizado": "2026-11-28"
     },
     "sobre": {
       "path": "/about",
       "titulo": "Sobre Mim | Marcos Henrique Corrêa — Programador e Gestor de Tráfego",
-      "descricao": "Conheça Marcos Henrique Corrêa, programador full stack e gestor de tráfego em Santo Cristo, RS. React, Node.js, JavaScript, Google Ads e Meta Ads.",
+      "descricao": "Conheça Marcos Henrique Corrêa, programador full stack e gestor de tráfego. Atendo Santa Rosa/RS, região noroeste e todo o Brasil.",
       "atualizado": "2026-11-16"
     },
     "portfolio": {
@@ -52,7 +52,7 @@
   ],
 
   "bio": [
-    "Sou Marcos Henrique Corrêa, de Santo Cristo, no noroeste do RS. Trabalho com marketing e com código: gestão de tráfego no Google Ads, Meta Ads e LinkedIn Ads, e desenvolvimento web em React e Node.js.",
+    "Sou Marcos Henrique Corrêa e atendo Santa Rosa/RS e a região noroeste, além de clientes em todo o Brasil. Trabalho com marketing e com código: gestão de tráfego no Google Ads, Meta Ads e LinkedIn Ads, e desenvolvimento web em React e Node.js.",
     "Uso as duas coisas juntas. Antes de subir uma campanha, confiro se o pixel conta certo. Depois, monto o relatório que mostra o que trouxe resultado e o que não trouxe, com a fonte de cada número.",
     "Atendo principalmente pequenas e médias empresas que já investem em mídia e conteúdo, mas ainda não sabem o que realmente funciona. Também ajudo agências e times que precisam de tracking, dashboards e automação."
   ],
