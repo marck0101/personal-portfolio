@@ -259,7 +259,7 @@ img-port.png, img-port-light.png
 - [x] `public/og-image.png` (1200×630) gerado a partir de `og-cover.html` via `google-chrome --headless --screenshot`; `og:image`/`twitter:image` atualizados
 
 ### GEO (Geographic + Generative Engine Optimization)
-- [x] Meta tags geográficas em `index.html`: `geo.region` (BR-RS), `geo.placename` (Santo Cristo), `geo.position`, `ICBM`
+- [x] Meta tag geográfica em `index.html`: só `geo.region` (BR-RS). Sem cidade de residência, endereço nem coordenadas (decisão de 01/12/2026: o negócio é só área de atendimento)
 - [x] Schema `Person` no JSON-LD com `geo` (GeoCoordinates) e `knowsAbout` (stack/skills)
 - [x] Bloco `<noscript>` em `index.html` com bio, skills e os 6 projetos em texto puro — conteúdo legível por crawlers de IA que não executam JS (GPTBot, ClaudeBot, PerplexityBot, etc.)
 
