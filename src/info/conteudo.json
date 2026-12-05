@@ -48,11 +48,11 @@
   "temasBlog": {
     "titulo": "No blog, por tema",
     "itens": [
-      { "slug": "trafego-pago-medido", "text": "Tráfego pago medido: Google Ads e Meta Ads com o tracking conferido" },
-      { "slug": "dashboards-e-bi", "text": "Dashboards e BI de marketing que o cliente abre todo dia" },
-      { "slug": "site-rapido-e-encontravel", "text": "Site rápido, seguro e encontrável no Google e nas IAs" },
-      { "slug": "seguranca-na-diretoria", "text": "Segurança digital como pauta da diretoria" },
-      { "slug": "engenharia-no-marketing", "text": "Engenharia no marketing: automação e código a serviço das campanhas" }
+      { "slug": "trafego-pago-medido", "text": "Tráfego pago medido" },
+      { "slug": "dashboards-e-bi", "text": "Dashboards e BI de marketing" },
+      { "slug": "site-rapido-e-encontravel", "text": "Site rápido, seguro e encontrável" },
+      { "slug": "seguranca-na-diretoria", "text": "Segurança é pauta de diretoria" },
+      { "slug": "engenharia-no-marketing", "text": "Engenharia no marketing" }
     ]
   },
 
