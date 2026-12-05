@@ -45,6 +45,17 @@
     { "link": "mailto:marck.mhc@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio", "text": "Quer conversar sobre o seu caso? Me mande um e-mail." }
   ],
 
+  "temasBlog": {
+    "titulo": "No blog, por tema",
+    "itens": [
+      { "slug": "trafego-pago-medido", "text": "Tráfego pago medido" },
+      { "slug": "dashboards-e-bi", "text": "Dashboards e BI de marketing" },
+      { "slug": "site-rapido-e-encontravel", "text": "Site rápido, seguro e encontrável" },
+      { "slug": "seguranca-na-diretoria", "text": "Segurança é pauta de diretoria" },
+      { "slug": "engenharia-no-marketing", "text": "Engenharia no marketing" }
+    ]
+  },
+
   "socials": [
     { "label": "whatsapp", "link": "https://wa.me/{whatsapp}?text=Ol%C3%A1%2C+vim+atrav%C3%A9s+do+seu+portf%C3%B3lio" },
     { "label": "Github", "link": "https://github.com/marck0101" },
