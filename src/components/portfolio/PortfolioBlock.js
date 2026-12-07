@@ -13,7 +13,10 @@ function PortfolioBlock({ id, alt, index, image, live, source, encerrado, title,
             src={image}
             alt={alt || `Tela do projeto ${title}`}
             className={Style.image}
-            loading="lazy"
+            // 1º cartão aparece na dobra do celular e é o LCP de /portfolio: sem lazy e com prioridade
+            loading={index === 1 ? "eager" : "lazy"}
+            fetchpriority={index === 1 ? "high" : undefined}
+            decoding="async"
             width="559"
             height="447"
           />
