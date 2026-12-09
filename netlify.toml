@@ -6,3 +6,19 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+# Cabeçalhos de segurança (auditoria 2026-12-06, SEG-PP-01).
+# A CSP aplicada só trava o que não depende da medição (moldura, <base>, plugins, formulários).
+# A CSP completa vai em Report-Only: o navegador só avisa no console o que bloquearia.
+# Depois de conferir no console (com "Aceitar todos") que GTM, GA4, Clarity e Pixel não geram aviso,
+# dá para promover a política completa para Content-Security-Policy.
+# HSTS já vem do Netlify (max-age=31536000); includeSubDomains fica de fora até listar todos os subdomínios.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
+    Content-Security-Policy = "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+    Content-Security-Policy-Report-Only = "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://www.clarity.ms https://*.clarity.ms https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://*.clarity.ms https://www.facebook.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://*.clarity.ms https://www.facebook.com https://connect.facebook.net; frame-src https://www.googletagmanager.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"

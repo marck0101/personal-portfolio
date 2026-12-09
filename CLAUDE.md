@@ -297,6 +297,7 @@ img-port.png, img-port-light.png
 | Analytics | GTM (`GTM-KSZJXTHM`) + Clarity (`lyju0gbkv7`) — apenas em produção, após consentimento. Meta Pixel disparado via tags do próprio GTM, sem código standalone |
 | Sitemap | https://marck0101.com.br/sitemap.xml |
 | Search Console | Verificado via meta tag (`google-site-verification`) em `index.html` + registro TXT no DNS (Netlify DNS) |
+| Cabeçalhos de segurança | `netlify.toml` (`[[headers]]`): nosniff, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy, CSP mínima aplicada (`frame-ancestors`/`base-uri`/`object-src`/`form-action`) e CSP completa em `Content-Security-Policy-Report-Only`. Ao incluir um host novo de terceiros (tag nova no GTM), acrescente na Report-Only |
 
 **Workflow de deploy:**
 Claude Code edita → `git add` + `git commit` + `git push origin main` → Netlify deploya automaticamente.
@@ -326,3 +327,4 @@ Claude Code edita → `git add` + `git commit` + `git push origin main` → Netl
 | 2026-11-17 | SEO/GEO para IAs: textos movidos para `src/info/conteudo.json`; `scripts/pos-build.js` gera HTML próprio por rota (title, canonical, OG, JSON-LD, `<noscript>` com o conteúdo), `sitemap.xml` com lastmod e `llms.txt`; `robots.txt` com bots de IA; `public/sitemap.xml` estático removido |
 | 2026-11-27 | JB Imobiliária e Veterinária Tamires saíram do ar: link "live" removido (card, destaque da home, JSON-LD, noscript e llms.txt); novo campo `encerrado` mostra "Site fora do ar" no card; imagem e descrição mantidas como registro |
 | 2026-11-27 | Link "Serviços" (https://servicos.marck0101.com.br, `servicosUrl` no JSON) na Navbar, no rodapé, no `<noscript>` e no llms.txt; `sameAs` do Person padronizado (LinkedIn, GitHub, blog, serviços); `/llm.txt` redireciona 301 para `/llms.txt` (`public/_redirects`, Netlify). |
+| 2026-12-06 | Cabeçalhos de segurança no `netlify.toml` (antes só havia o HSTS padrão do Netlify): nosniff, DENY, Referrer-Policy, Permissions-Policy, CSP mínima aplicada e CSP completa em Report-Only para conferir no console antes de aplicar (auditoria SEG-PP-01) |
