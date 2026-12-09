@@ -20,20 +20,20 @@
   "paginas": {
     "inicio": {
       "path": "/",
-      "titulo": "Marcos Henrique Corrêa | Programador Full Stack e Gestor de Tráfego",
+      "titulo": "Marcos Henrique Corrêa | Programador e Gestor de Tráfego",
       "descricao": "Marcos Henrique Corrêa, programador full stack e gestor de tráfego (Google, Meta e LinkedIn Ads). Atendo Santa Rosa/RS, região noroeste e todo o Brasil.",
       "atualizado": "2026-11-28"
     },
     "sobre": {
       "path": "/about",
-      "titulo": "Sobre Mim | Marcos Henrique Corrêa — Programador e Gestor de Tráfego",
+      "titulo": "Sobre Marcos Henrique Corrêa | Programador e Tráfego Pago",
       "descricao": "Conheça Marcos Henrique Corrêa, programador full stack e gestor de tráfego. Atendo Santa Rosa/RS, região noroeste e todo o Brasil.",
       "atualizado": "2026-11-16"
     },
     "portfolio": {
       "path": "/portfolio",
-      "titulo": "Portfólio | Marcos Henrique Corrêa — Programador e Gestor de Tráfego",
-      "descricao": "Projetos de Marcos Henrique Corrêa: sites institucionais com SEO local, dashboard de marketing integrado (Meta Ads, Google Ads, LinkedIn), blog e apps React. Veja as demos ao vivo.",
+      "titulo": "Portfólio | Marcos Henrique Corrêa — Sites e Dashboards",
+      "descricao": "Projetos de Marcos Henrique Corrêa: sites com SEO local, dashboard de marketing (Meta, Google e LinkedIn Ads), blog e apps React. Veja as demos ao vivo.",
       "atualizado": "2026-11-17"
     }
   },
@@ -68,8 +68,8 @@
     "trafego": {
       "path": "/gestor-de-trafego",
       "atualizado": "2026-11-28",
-      "seoTitle": "Marcos Henrique Corrêa | Gestor de Tráfego — Google Ads, Meta Ads e LinkedIn Ads",
-      "seoDescription": "Marcos Henrique Corrêa, gestor de tráfego pago com mais de 3 anos em Google Ads, Meta Ads e LinkedIn Ads. Campanhas, rastreamento (GTM, CAPI) e dashboards com resultados reais.",
+      "seoTitle": "Marcos Henrique Corrêa | Gestor de Tráfego Google e Meta Ads",
+      "seoDescription": "Marcos Henrique Corrêa, gestor de tráfego há mais de 3 anos em Google, Meta e LinkedIn Ads. Campanhas, rastreamento (GTM, CAPI) e dashboards de resultado.",
       "eyebrow": "Gestor de Tráfego",
       "title": "Gestor de tráfego que também é desenvolvedor: cuido da campanha e de como ela é medida.",
       "lead": "Sou Marcos Henrique Corrêa, gestor de tráfego pago com mais de 3 anos de experiência em Google Ads, Meta Ads e LinkedIn Ads, atuando em carteiras multisegmento. Antes de subir a campanha, confiro se o rastreamento conta certo. Depois, monto o dashboard que mostra o resultado.",
@@ -128,7 +128,7 @@
     "programador": {
       "path": "/programador",
       "atualizado": "2026-11-28",
-      "seoTitle": "Marcos Henrique Corrêa | Programador Full Stack — React, Node.js e TypeScript",
+      "seoTitle": "Marcos Henrique Corrêa | Programador Full Stack React e Node",
       "seoDescription": "Marcos Henrique Corrêa, programador full stack: sites, sistemas web, integrações com APIs e dashboards em React, Node.js, TypeScript, PostgreSQL e MongoDB.",
       "eyebrow": "Programador Full Stack",
       "title": "Programador full stack que entende de marketing: sites e sistemas prontos para ser encontrados e medidos.",
