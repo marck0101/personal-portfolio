@@ -11,12 +11,12 @@
 
 ## 1. Posicionamento
 
-Para pequenas e médias empresas que já investem em tráfego e conteúdo, mas não sabem o que
+Para negócios locais que já investem em tráfego e conteúdo, mas não sabem o que
 realmente traz resultado, eu sou o profissional de marketing que também é desenvolvedor. Junto
 tráfego pago, SEO/GEO e tracking com dados e automação, para que cada real investido seja medido.
 Sem pacote fechado e sem método mágico: **o básico, bem feito e medido.**
 
-- **Quem atendo:** PMEs que vendem online (Brasil, foco inicial no noroeste do RS); agências e times
+- **Quem atendo:** negócios locais que vendem online (Brasil, foco inicial no noroeste do RS); agências e times
   que precisam de tracking, dashboards e automação.
 - **Contra o quê:** assessorias de volume, método padrão para todo mundo, relatório que ninguém entende.
 - **Assinatura principal:** "O básico, bem feito e medido." · alternativas: "Marketing medido.", "Dado antes de opinião."
