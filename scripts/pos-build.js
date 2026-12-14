@@ -11,7 +11,7 @@
  *     -> mesmo app React, mas cada um com title, description, canonical, Open Graph,
  *        JSON-LD e um <noscript> com o conteúdo daquela página.
  *        O Netlify serve /about a partir de about.html (antes da regra SPA do _redirects).
- *   sitemap.xml  (com lastmod de cada página, vindo do JSON)
+ *   sitemap.xml  (com lastmod de cada página, vindo do JSON; sem priority nem changefreq)
  *   llms.txt     (resumo do site em texto puro para assistentes de IA)
  *
  * Sem dependências: só Node.
@@ -48,6 +48,11 @@ function htmlProjetos() {
         }</li>`
     )
     .join("")}</ul>`;
+}
+
+function htmlTemasBlog() {
+  const t = C.temasBlog;
+  return `<h2>${esc(t.titulo)}</h2><ul>${t.itens.map((i) => `<li><a href="https://blog.marck0101.com.br/temas/${esc(i.slug)}">${esc(i.text)}</a></li>`).join("")}</ul>`;
 }
 
 const navegacao = `<p><a href="/">Início</a> · <a href="/about">Sobre</a> · <a href="/portfolio">Portfólio</a> · <a href="/gestor-de-trafego">Gestor de tráfego</a> · <a href="/programador">Programador</a> · <a href="${esc(C.blogUrl)}">Blog</a> · <a href="${esc(C.servicosUrl)}">Serviços</a></p>`;
@@ -112,11 +117,10 @@ const ROTAS = [
     titulo: C.paginas.inicio.titulo,
     descricao: C.paginas.inicio.descricao,
     atualizado: C.paginas.inicio.atualizado,
-    prioridade: "1.0",
     jsonld: [itemList],
     noscript: `<h1>${esc(C.fullName)}</h1><h2>${esc(C.position)} · ${esc(C.location)}</h2><p>${esc(C.lead)} ${esc(
       C.tagline
-    )}</p>${lista(C.miniBio.map((m) => m.text))}<h2>Projetos</h2>${htmlProjetos()}`,
+    )}</p>${lista(C.miniBio.map((m) => m.text))}<h2>Projetos</h2>${htmlProjetos()}${htmlTemasBlog()}`,
   },
   {
     arquivo: "about.html",
@@ -124,7 +128,6 @@ const ROTAS = [
     titulo: C.paginas.sobre.titulo,
     descricao: C.paginas.sobre.descricao,
     atualizado: C.paginas.sobre.atualizado,
-    prioridade: "0.8",
     jsonld: [
       { "@type": "AboutPage", "@id": `${SITE}/about#pagina`, url: `${SITE}/about`, name: C.paginas.sobre.titulo, mainEntity: { "@id": ID_PESSOA } },
       breadcrumb("Sobre", "/about"),
@@ -139,7 +142,6 @@ const ROTAS = [
     titulo: C.paginas.portfolio.titulo,
     descricao: C.paginas.portfolio.descricao,
     atualizado: C.paginas.portfolio.atualizado,
-    prioridade: "0.9",
     jsonld: [itemList, breadcrumb("Portfólio", "/portfolio")],
     noscript: `<h1>Projetos de ${esc(C.fullName)}</h1><p>Sites, sistemas e dashboards que fiz para clientes e para mim.</p>${htmlProjetos()}`,
   },
@@ -149,7 +151,6 @@ const ROTAS = [
     titulo: svc.trafego.seoTitle,
     descricao: svc.trafego.seoDescription,
     atualizado: svc.trafego.atualizado,
-    prioridade: "0.9",
     jsonld: [servicoSchema(svc.trafego, "Gestão de tráfego pago")],
     noscript: htmlServico(svc.trafego),
   },
@@ -159,7 +160,6 @@ const ROTAS = [
     titulo: svc.programador.seoTitle,
     descricao: svc.programador.seoDescription,
     atualizado: svc.programador.atualizado,
-    prioridade: "0.9",
     jsonld: [servicoSchema(svc.programador, "Desenvolvimento web")],
     noscript: htmlServico(svc.programador),
   },
@@ -202,7 +202,6 @@ ${ROTAS.map(
   (r) => `  <url>
     <loc>${r.caminho === "/" ? `${SITE}/` : `${SITE}${r.caminho}`}</loc>
     <lastmod>${r.atualizado}</lastmod>
-    <priority>${r.prioridade}</priority>
   </url>`
 ).join("\n")}
 </urlset>
@@ -269,6 +268,7 @@ ${C.bio.join("\n\n")}
 - [Gestor de tráfego](${SITE}${t.path})
 - [Programador full stack](${SITE}${p.path})
 - [Blog](${C.blogUrl})
+${C.temasBlog.itens.map((i) => `- [${i.text}](https://blog.marck0101.com.br/temas/${i.slug})`).join("\n")}
 - [Serviços para negócios locais (catálogo)](${C.servicosUrl})
 `;
 fs.writeFileSync(path.join(BUILD, "llms.txt"), llms);

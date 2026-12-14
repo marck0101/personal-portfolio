@@ -44,6 +44,19 @@ export default function Home() {
             ))}
           </ol>
 
+          <nav className={Style.temas} aria-label={info.temasBlog.titulo}>
+            <h3 className="rotulo">{info.temasBlog.titulo}</h3>
+            <ul>
+              {info.temasBlog.itens.map((t) => (
+                <li key={t.slug}>
+                  <a href={`https://blog.marck0101.com.br/temas/${t.slug}`} target="_blank" rel="noopener noreferrer">
+                    {t.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <div className={Style.acoes}>
             <ServiceLinks align={"start"} />
             <div className={Style.sociais}>
