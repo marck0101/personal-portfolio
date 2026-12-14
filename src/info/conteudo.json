@@ -14,15 +14,15 @@
   "location": "Santa Rosa/RS e região",
   "areaAtuacao": "Santa Rosa/RS e região noroeste, atendimento em todo o Brasil",
   "position": "Programador full stack e gestor de tráfego",
-  "tagline": "O básico, bem feito e medido.",
-  "lead": "Sou profissional de marketing e também desenvolvedor. Junto tráfego pago, SEO e tracking com dados e automação, para que cada real investido seja medido. Sem pacote fechado e sem método mágico.",
+  "tagline": "Mídia paga, SEO e tracking bem feitos, com medição em cada etapa.",
+  "lead": "Sou profissional de marketing e também desenvolvedor. Conduzo tráfego pago, SEO e tracking com dados e automação, para que cada real investido seja medido. Cada decisão de mídia parte de dado medido.",
 
   "paginas": {
     "inicio": {
       "path": "/",
-      "titulo": "Marcos Henrique Corrêa | Programador e Gestor de Tráfego",
-      "descricao": "Marcos Henrique Corrêa, programador full stack e gestor de tráfego (Google, Meta e LinkedIn Ads). Atendo Santa Rosa/RS, região noroeste e todo o Brasil.",
-      "atualizado": "2026-11-28"
+      "titulo": "Marcos Henrique Corrêa | Gestor de Tráfego e Tracking",
+      "descricao": "Marcos Henrique Corrêa, gestor de tráfego e tracking, com base em desenvolvimento. Google, Meta e LinkedIn Ads. Santa Rosa/RS e todo o Brasil.",
+      "atualizado": "2026-12-14"
     },
     "sobre": {
       "path": "/about",
@@ -63,7 +63,7 @@
   ],
 
   "bio": [
-    "Sou Marcos Henrique Corrêa e atendo Santa Rosa/RS e a região noroeste, além de clientes em todo o Brasil. Trabalho com marketing e com código: gestão de tráfego no Google Ads, Meta Ads e LinkedIn Ads, e desenvolvimento web em React e Node.js.",
+    "Sou gestor de tráfego em Santa Rosa/RS e atendo negócios locais em todo o Brasil. Antes de escalar uma campanha, eu meço. Todo relatório traz a fonte de cada número.",
     "Uso as duas coisas juntas. Antes de subir uma campanha, confiro se o pixel conta certo. Depois, monto o relatório que mostra o que trouxe resultado e o que não trouxe, com a fonte de cada número.",
     "Atendo principalmente pequenas e médias empresas que já investem em mídia e conteúdo, mas ainda não sabem o que realmente funciona. Também ajudo agências e times que precisam de tracking, dashboards e automação."
   ],
@@ -162,7 +162,6 @@
         "title": "Alguns projetos",
         "items": [
           { "name": "Blog com painel administrativo próprio", "detail": "React, Node.js, Express e MongoDB, com pré-renderização para SEO.", "href": "https://blog.marck0101.com.br/blog" },
-          { "name": "Site da JB Imobiliária", "detail": "Next.js e TypeScript: vitrine com filtros, página por imóvel e SEO local (site fora do ar)." },
           { "name": "Dashboard de Marketing Integrado", "detail": "APIs de Meta Ads, Google Ads e LinkedIn em um painel React + PostgreSQL." },
           { "name": "Site da arquiteta Taís Regina Müller", "detail": "Site institucional com SEO local por cidade, performance e LGPD.", "href": "https://taismuller-arquiteta.netlify.app/" }
         ],
@@ -195,7 +194,7 @@
       "title": "Catálogo de serviços",
       "description": "Site público com os serviços e produtos digitais para negócios locais, feito para ser mandado pelo WhatsApp e encontrado no Google.",
       "destaques": [
-        "9 serviços e 4 produtos digitais, cada um com página própria.",
+        "9 serviços em 3 frentes (Aquisição, Medição e Retenção), cada um com página própria.",
         "Atendimento por cidade da região declarado nos dados estruturados (JSON-LD).",
         "catalogo.json público, com o catálogo inteiro em formato de dados.",
         "Prévia de link (Open Graph) com imagem própria, para o link ficar bonito no WhatsApp.",
@@ -230,6 +229,8 @@
     },
     {
       "title": "JB Imobiliária",
+      "_nota": "Oculto em 14/12/2026 (aprovação P-20261214-39): site fora do ar. Some do site, do JSON-LD e do llms.txt. Para voltar, apague \"oculto\".",
+      "oculto": true,
       "description": "Site para imobiliária do noroeste do RS: vitrine com filtros, página própria para cada imóvel e atendimento pelo WhatsApp. SEO local e dados estruturados.",
       "encerrado": "Site fora do ar desde 11/2026. Fica aqui como registro do trabalho.",
       "stack": ["Next.js", "TypeScript", "SEO"],
@@ -241,6 +242,7 @@
       "description": "Jogo web de verdade ou desafio para casais (+18) com 4 níveis, cronômetros e cartas personalizáveis. HTML, CSS e JavaScript puros, sem coleta de dados.",
       "live": "https://noite-a-dois.marck0101.com.br/",
       "stack": ["HTML", "CSS", "JavaScript"],
+      "pessoal": true,
       "id": "noite-a-dois",
       "imagem": "noite-a-dois"
     },
@@ -274,6 +276,8 @@
     },
     {
       "title": "Site Institucional + Blog — Veterinária Tamires",
+      "_nota": "Oculto em 14/12/2026 (aprovação P-20261214-39): site fora do ar. Some do site, do JSON-LD e do llms.txt. Para voltar, apague \"oculto\".",
+      "oculto": true,
       "description": "Site e blog para médica veterinária com foco em conteúdo educativo e autoridade. PHP, MySQL e hospedagem InfinityFree.",
       "encerrado": "Site fora do ar: a hospedagem foi encerrada. Fica aqui como registro do trabalho.",
       "stack": ["PHP", "MySQL", "WordPress"],
@@ -285,6 +289,7 @@
       "description": "Catálogo de filmes com filtro por período, gênero e nota. Capas com duração, direção e classificação; trailer, elenco e onde assistir.",
       "live": "https://filmes-lancamentos-atualizados.netlify.app",
       "stack": ["React", "API do TMDB"],
+      "pessoal": true,
       "id": "next-movies",
       "imagem": "next-movies"
     },
