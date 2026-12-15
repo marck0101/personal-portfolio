@@ -1,5 +1,11 @@
 # Changelog
 
+## 15/12/2026 · gestor de tráfego primeiro
+
+- Subtítulo da home (`position`) vira "Gestor de tráfego e programador full stack" (antes "Programador full stack e gestor de tráfego"); reflete também no `<noscript>`, no `llms.txt` e na capa `og-cover.html`.
+- JSON-LD de `public/index.html`: `jobTitle` "Gestor de Tráfego e Desenvolvedor Full Stack", ocupação "Desenvolvedor Full Stack" e nome da ProfilePage "Marcos Henrique Corrêa | Gestor de Tráfego e Tracking" (igual ao title da home). `@id` da Pessoa e foto não mudaram.
+- `/about`: title "Sobre Marcos Henrique Corrêa | Tráfego Pago e Programador" e description com "gestor de tráfego e programador full stack".
+
 ## 14/12/2026 · P-20261214-39 · aprovações da sprint sem freelancer
 
 - Home: title/meta/OG passam a "Gestor de Tráfego e Tracking" (title com 53 caracteres, dentro do limite de 60 do `seo.test.js`; "com base em desenvolvimento" fica na description e nas metas). Hero: "Cada decisão de mídia parte de dado medido." e assinatura "Mídia paga, SEO e tracking bem feitos, com medição em cada etapa."; Sobre: "Conduzo tráfego pago, SEO e tracking...".

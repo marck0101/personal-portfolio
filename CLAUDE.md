@@ -146,7 +146,7 @@ O mesmo JSON alimenta o **pós-build** (`scripts/pos-build.js`, roda no `npm run
 ```js
 info = {
   fullName, photo, blogUrl, githubUrl, email, location,
-  position,            // "Programador full stack e gestor de tráfego" (SEO: não trocar sem pensar)
+  position,            // "Gestor de tráfego e programador full stack" (SEO: não trocar sem pensar)
   tagline,             // "O básico, bem feito e medido." (assinatura da marca)
   lead,                // texto curto da Home (posicionamento)
   miniBio: [{ link, text }],          // lista numerada da Home
