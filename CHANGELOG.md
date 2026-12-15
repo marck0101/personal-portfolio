@@ -1,5 +1,12 @@
 # Changelog
 
+## 14/12/2026 · P-20261214-39 · aprovações da sprint sem freelancer
+
+- Home: title/meta/OG passam a "Gestor de Tráfego e Tracking" (title com 53 caracteres, dentro do limite de 60 do `seo.test.js`; "com base em desenvolvimento" fica na description e nas metas). Hero: "Cada decisão de mídia parte de dado medido." e assinatura "Mídia paga, SEO e tracking bem feitos, com medição em cada etapa."; Sobre: "Conduzo tráfego pago, SEO e tracking...".
+- `/portfolio`: JB Imobiliária e Veterinária Tamires saem do site, do JSON-LD e do llms.txt (`oculto: true`, reversível; o item "fora do ar" de `/programador` foi removido). Noite a Dois e Next Movies vão para a seção "Projetos pessoais", abaixo dos trabalhos (campo `pessoal`).
+- Menu: Gestor de tráfego, Serviços, Blog, Sobre. Programador e Portfólio ficam como páginas secundárias (rodapé e áreas de atuação).
+- `/about` abre com "Sou gestor de tráfego em Santa Rosa/RS e atendo negócios locais em todo o Brasil...".
+
 ## 05/12/2026 · auditoria SEO/GEO (itens 3 e 4)
 
 - Sitemap sem `<priority>` (o Google ignora): `scripts/pos-build.js` gera só `loc` e `lastmod`.

@@ -6,11 +6,24 @@ import Toggler from "./home/Toggler";
 import SkinToggle from "./SkinToggle";
 import { info } from "../info/Info";
 
-const links = [
-  { name: "Início", to: "/" },
-  { name: "Sobre", to: "/about" },
-  { name: "Portfólio", to: "/portfolio" },
-];
+// Menu aprovado em 14/12/2026: Gestor de tráfego, Serviços, Blog, Sobre.
+// Programador e Portfólio ficam como páginas secundárias (rodapé e áreas de atuação).
+const links = [{ name: "Gestor de tráfego", to: "/gestor-de-trafego" }];
+const linksFinais = [{ name: "Sobre", to: "/about" }];
+
+function itemDoMenu(link) {
+  return (
+    <li key={link.to}>
+      <NavLink
+        to={link.to}
+        end
+        className={({ isActive }) => `skin-link ${Style.link}${isActive ? ` ${Style.active}` : ""}`}
+      >
+        {link.name}
+      </NavLink>
+    </li>
+  );
+}
 
 // skin-header, skin-nav e skin-link: ganchos dos estilos de época (styles/temas-epoca.scss)
 export default function Navbar({ darkMode, handleClick, estilo, onEstilo }) {
@@ -19,29 +32,18 @@ export default function Navbar({ darkMode, handleClick, estilo, onEstilo }) {
       <nav className={Style.nav} aria-label="Principal">
         <Logo />
         <ul className={`skin-nav ${Style.links}`}>
-          {links.map((link) => (
-            <li key={link.to}>
-              <NavLink
-                to={link.to}
-                end
-                className={({ isActive }) =>
-                  `skin-link ${Style.link}${isActive ? ` ${Style.active}` : ""}`
-                }
-              >
-                {link.name}
-              </NavLink>
-            </li>
-          ))}
-          <li>
-            <a href={info.blogUrl} className={`skin-link ${Style.link}`}>
-              Blog
-            </a>
-          </li>
+          {links.map(itemDoMenu)}
           <li>
             <a href={info.servicosUrl} className={`skin-link ${Style.link}`}>
               Serviços
             </a>
           </li>
+          <li>
+            <a href={info.blogUrl} className={`skin-link ${Style.link}`}>
+              Blog
+            </a>
+          </li>
+          {linksFinais.map(itemDoMenu)}
           <li className={Style.botoes}>
             <SkinToggle estilo={estilo} onChange={onEstilo} />
             {/* Jornal e Terminal têm a cor da época: o claro/escuro só aparece no visual atual */}

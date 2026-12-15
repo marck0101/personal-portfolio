@@ -55,7 +55,7 @@ function htmlTemasBlog() {
   return `<h2>${esc(t.titulo)}</h2><ul>${t.itens.map((i) => `<li><a href="https://blog.marck0101.com.br/temas/${esc(i.slug)}">${esc(i.text)}</a></li>`).join("")}</ul>`;
 }
 
-const navegacao = `<p><a href="/">Início</a> · <a href="/about">Sobre</a> · <a href="/portfolio">Portfólio</a> · <a href="/gestor-de-trafego">Gestor de tráfego</a> · <a href="/programador">Programador</a> · <a href="${esc(C.blogUrl)}">Blog</a> · <a href="${esc(C.servicosUrl)}">Serviços</a></p>`;
+const navegacao = `<p><a href="/">Início</a> · <a href="/gestor-de-trafego">Gestor de tráfego</a> · <a href="${esc(C.servicosUrl)}">Serviços</a> · <a href="${esc(C.blogUrl)}">Blog</a> · <a href="/about">Sobre</a> · <a href="/programador">Programador</a> · <a href="/portfolio">Portfólio</a></p>`;
 const contato = `<h2>Contato</h2><p>E-mail: <a href="mailto:${esc(C.email)}">${esc(C.email)}</a> · WhatsApp: <a href="https://wa.me/${C.whatsapp}">${esc(C.telefoneExibicao)}</a> · <a href="${esc(C.linkedinUrl)}">LinkedIn</a> · <a href="${esc(C.githubUrl)}">GitHub</a></p>`;
 
 function htmlServico(s) {

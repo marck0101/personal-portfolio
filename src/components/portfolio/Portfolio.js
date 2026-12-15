@@ -17,6 +17,10 @@ export function rolarParaHash(hash, doc = document) {
   return true;
 }
 
+// Trabalhos de mídia e de site primeiro; os projetos pessoais (campo "pessoal" no JSON) vêm abaixo.
+const trabalhos = info.portfolio.filter((p) => !p.pessoal);
+const pessoais = info.portfolio.filter((p) => p.pessoal);
+
 export default function Portfolio() {
   const { hash } = useLocation();
   useEffect(() => {
@@ -42,10 +46,24 @@ export default function Portfolio() {
         </header>
 
         <div className={Style.grid}>
-          {info.portfolio.map((project, index) => (
+          {trabalhos.map((project, index) => (
             <PortfolioBlock key={project.title} index={index + 1} {...project} />
           ))}
         </div>
+
+        {pessoais.length > 0 && (
+          <section aria-labelledby="projetos-pessoais">
+            <header className="cabecalho">
+              <h2 id="projetos-pessoais">Projetos pessoais</h2>
+              <p className="apoio">Feitos por conta própria, fora dos trabalhos de mídia e de site para clientes.</p>
+            </header>
+            <div className={Style.grid}>
+              {pessoais.map((project, index) => (
+                <PortfolioBlock key={project.title} index={trabalhos.length + index + 1} {...project} />
+              ))}
+            </div>
+          </section>
+        )}
         <p className={`rotulo ${Style.wip}`}>Mais projetos em andamento.</p>
 
         <div className={Style.servicos}>

@@ -25,6 +25,9 @@ export default function Footer() {
             <Link to={info.services.programador.path}>Programador full stack</Link>
           </li>
           <li>
+            <Link to="/portfolio">Portfólio</Link>
+          </li>
+          <li>
             <a href={info.blogUrl}>Blog do {info.fullName}</a>
           </li>
           <li>

@@ -7,13 +7,12 @@ import { info } from "../../info/Info";
 import conteudo from "../../info/conteudo.json";
 
 // Contrato com o catálogo: estes ids são usados em links de fora (P-18).
+// veterinaria-tamires e jb-imobiliaria saíram do contrato em 14/12/2026 (sites fora do ar, ocultos no JSON).
 const IDS_DO_CONTRATO = [
   "catalogo-servicos",
   "landing-page",
   "blog",
   "dashboard",
-  "veterinaria-tamires",
-  "jb-imobiliaria",
   "tais",
   "noite-a-dois",
   "next-movies",
@@ -114,5 +113,23 @@ describe("links novos", () => {
       const slug = c.href.replace("https://servicos.marck0101.com.br/servicos/", "");
       expect(SERVICOS).toContain(slug);
     });
+  });
+});
+
+describe("sprint 14/12/2026", () => {
+  test("projetos fora do ar não aparecem", () => {
+    const ids = info.portfolio.map((p) => p.id);
+    expect(ids).not.toContain("jb-imobiliaria");
+    expect(ids).not.toContain("veterinaria-tamires");
+  });
+
+  test("Noite a Dois e Next Movies ficam na seção Projetos pessoais, depois dos trabalhos", () => {
+    renderPortfolio();
+    const secao = document.getElementById("projetos-pessoais").closest("section");
+    expect(secao.querySelector("#noite-a-dois")).not.toBeNull();
+    expect(secao.querySelector("#next-movies")).not.toBeNull();
+    expect(secao.querySelector("#blog")).toBeNull();
+    const blog = document.getElementById("blog");
+    expect(blog.compareDocumentPosition(secao) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 });
