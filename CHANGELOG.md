@@ -1,5 +1,9 @@
 # Changelog
 
+## 15/12/2026 · caso do blog lento por causa da medição
+
+- Novo cartão em `/portfolio#caso-blog-lento-medicao` (seção Projetos pessoais), marcado como projeto próprio, com as medições do PageSpeed Insights (página /blog, 27/10 a 09/11/2026), fonte citada e link para o relato no blog. Números e datas em fonte mono. Fica fora o "80 no computador" e o "3,8 s" (fonte não confirmada).
+
 ## 15/12/2026 · gestor de tráfego primeiro
 
 - Subtítulo da home (`position`) vira "Gestor de tráfego e programador full stack" (antes "Programador full stack e gestor de tráfego"); reflete também no `<noscript>`, no `llms.txt` e na capa `og-cover.html`.

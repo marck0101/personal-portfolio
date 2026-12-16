@@ -2,7 +2,21 @@ import React from "react";
 import { FaRegImage } from "react-icons/fa";
 import Style from "./PortfolioBlock.module.scss";
 
-function PortfolioBlock({ id, alt, index, image, live, source, encerrado, title, description, destaques = [], comoFoi = [], stack = [] }) {
+// Todo número e data em fonte mono (identidade marck0101): envolve datas, números e unidades.
+const NUMERO = /((?<![A-Za-z])(?:\d{1,2}\/\d{2}(?:\/\d{4})?|\d+(?:,\d+)?(?: segundos?| s\b)?))/g;
+export function comNumerosEmMono(texto) {
+  return texto.split(NUMERO).map((parte, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="dado">
+        {parte}
+      </span>
+    ) : (
+      parte
+    )
+  );
+}
+
+function PortfolioBlock({ id, alt, index, image, live, source, encerrado, title, description, caso, destaques = [], comoFoi = [], stack = [] }) {
   const fig = `fig. ${String(index).padStart(2, "0")}`;
 
   return (
@@ -21,7 +35,7 @@ function PortfolioBlock({ id, alt, index, image, live, source, encerrado, title,
             height="447"
           />
         </div>
-      ) : (
+      ) : caso ? null : (
         <div className={Style.placeholder}>
           <FaRegImage size={32} aria-hidden="true" />
           <span className="rotulo">imagem em breve</span>
@@ -33,8 +47,30 @@ function PortfolioBlock({ id, alt, index, image, live, source, encerrado, title,
           {fig}
           {stack.length > 0 && ` · ${stack.join(" · ")}`}
         </p>
+        {caso && <p className={`rotulo ${Style.tipoCaso}`}>{caso.tipo}</p>}
         <h2 className={Style.titulo}>{title}</h2>
-        {description && <p className={Style.description}>{description}</p>}
+        {description && <p className={Style.description}>{caso ? comNumerosEmMono(description) : description}</p>}
+        {caso && (
+          <>
+            {caso.historia.map((par) => (
+              <p key={par} className={Style.description}>
+                {comNumerosEmMono(par)}
+              </p>
+            ))}
+            <dl className={Style.medicoes}>
+              {caso.medicoes.map((m) => (
+                <div key={`${m.data}-${m.valor}`} className={Style.medicao}>
+                  <dt className="dado">{m.data}</dt>
+                  <dd>
+                    <strong className="dado">{m.valor}</strong>
+                    <span>{m.leitura}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p className={`rotulo ${Style.fonteCaso}`}>Fonte: {caso.fonte}</p>
+          </>
+        )}
         {destaques.length > 0 && (
           <ul className={Style.destaques}>
             {destaques.map((d) => (
@@ -69,7 +105,7 @@ function PortfolioBlock({ id, alt, index, image, live, source, encerrado, title,
             </a>
           )}
           {encerrado && <span className={Style.semLink}>{encerrado}</span>}
-          {!live && !source && !encerrado && <span className={Style.semLink}>Projeto interno, sem link público.</span>}
+          {!live && !source && !encerrado && !caso && <span className={Style.semLink}>Projeto interno, sem link público.</span>}
         </div>
       </div>
     </article>

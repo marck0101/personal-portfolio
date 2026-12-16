@@ -99,7 +99,7 @@ describe("links novos", () => {
 
   test("Como foi feito só aponta para posts publicados", () => {
     const posts = info.portfolio.flatMap((p) => (p.comoFoi || []).map((c) => c.href));
-    expect(posts.length).toBe(4);
+    expect(posts.length).toBe(5); // 4 + o relato do caso da medição
     posts.forEach((h) => {
       const slug = h.replace("https://blog.marck0101.com.br/blog/", "");
       expect(POSTS_PUBLICADOS).toContain(slug);
@@ -131,5 +131,44 @@ describe("sprint 14/12/2026", () => {
     expect(secao.querySelector("#blog")).toBeNull();
     const blog = document.getElementById("blog");
     expect(blog.compareDocumentPosition(secao) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe("caso: o blog que ficou lento por causa da medição", () => {
+  const caso = info.portfolio.find((p) => p.id === "caso-blog-lento-medicao");
+
+  test("aparece na página, marcado como projeto próprio", () => {
+    expect(caso).toBeDefined();
+    renderPortfolio();
+    const el = document.getElementById("caso-blog-lento-medicao");
+    expect(el).not.toBeNull();
+    expect(el.textContent).toMatch(/Projeto próprio/);
+    expect(el.textContent).toMatch(/O blog que ficou lento por causa da medição/);
+    expect(el.closest("section").querySelector("#projetos-pessoais")).not.toBeNull();
+  });
+
+  test("traz os números permitidos e a fonte, em fonte mono", () => {
+    renderPortfolio();
+    const el = document.getElementById("caso-blog-lento-medicao");
+    ["27/10/2026", "28/10/2026", "09/11/2026", "nota 53", "7,6 s", "7,1 s", "2,5 s", "nota 94", "99 no computador"].forEach((t) =>
+      expect(el.textContent).toContain(t)
+    );
+    expect(el.textContent).toMatch(/Fonte: PageSpeed Insights, página \/blog/);
+    expect(el.querySelectorAll(".dado").length).toBeGreaterThanOrEqual(8);
+  });
+
+  test("não usa números sem fonte confirmada (3,8 s e 80 no computador)", () => {
+    const texto = JSON.stringify(caso);
+    expect(texto).not.toMatch(/3,8/);
+    expect(texto).not.toMatch(/\b80\b/);
+    expect(texto).not.toMatch(/R\$/);
+  });
+
+  test("linka o relato no blog, sem UTM", () => {
+    expect(caso.comoFoi[0].href).toBe(
+      "https://blog.marck0101.com.br/blog/blog-rapido-e-seguro-auditoria-e-roteiro-de-monitoramento"
+    );
+    renderPortfolio();
+    expect(document.querySelector('#caso-blog-lento-medicao a[href$="roteiro-de-monitoramento"]')).not.toBeNull();
   });
 });

@@ -238,6 +238,31 @@
       "imagem": "jb-imobiliaria"
     },
     {
+      "id": "caso-blog-lento-medicao",
+      "title": "O blog que ficou lento por causa da medição",
+      "pessoal": true,
+      "description": "Caso do meu próprio blog. Em 27/10/2026, a página de posts tirou nota 53 no PageSpeed, no celular, e o conteúdo principal (o LCP, o tempo até o maior elemento aparecer) levava 7,6 segundos.",
+      "caso": {
+        "tipo": "Projeto próprio",
+        "historia": [
+          "Comecei pelo que todo mundo olha primeiro: imagens menores, cache e dados já prontos no HTML. Ajudou pouco, e o tempo ficou em 7,1 segundos.",
+          "O maior ganho veio quando adiei GA4, Meta Pixel e Clarity para depois da primeira interação ou de 3 segundos. No mesmo dia, o tempo caiu para 2,5 segundos.",
+          "Errei em confiar no teste local. Ele não carregava as ferramentas de análise, e por isso mostrava um site mais rápido do que o visitante via. Hoje confiro sempre a página publicada."
+        ],
+        "medicoes": [
+          { "data": "27/10/2026", "valor": "nota 53 · LCP 7,6 s", "leitura": "Ponto de partida, no celular." },
+          { "data": "28/10/2026", "valor": "LCP 7,1 s", "leitura": "Depois da primeira leva: imagens, cache e dados no HTML." },
+          { "data": "28/10/2026", "valor": "LCP 2,5 s", "leitura": "Depois de adiar GA4, Meta Pixel e Clarity." },
+          { "data": "09/11/2026", "valor": "nota 94 no celular · 99 no computador", "leitura": "Resultado medido no PageSpeed." }
+        ],
+        "fonte": "PageSpeed Insights, página /blog, 27/10 a 09/11/2026."
+      },
+      "comoFoi": [
+        { "text": "Blog rápido e seguro: auditoria e roteiro de monitoramento", "href": "https://blog.marck0101.com.br/blog/blog-rapido-e-seguro-auditoria-e-roteiro-de-monitoramento" }
+      ],
+      "stack": ["PageSpeed Insights", "GA4", "Meta Pixel", "Clarity"]
+    },
+    {
       "title": "Noite a Dois",
       "description": "Jogo web de verdade ou desafio para casais (+18) com 4 níveis, cronômetros e cartas personalizáveis. HTML, CSS e JavaScript puros, sem coleta de dados.",
       "live": "https://noite-a-dois.marck0101.com.br/",
