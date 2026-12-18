@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Portfolio, { rolarParaHash } from "./Portfolio";
@@ -131,5 +131,42 @@ describe("sprint 14/12/2026", () => {
     expect(secao.querySelector("#blog")).toBeNull();
     const blog = document.getElementById("blog");
     expect(blog.compareDocumentPosition(secao) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe("caderno de testes (17/12/2026)", () => {
+  test("todo projeto visível tem bilhete curto e giro de até 1,6 grau", () => {
+    info.portfolio.forEach((p) => {
+      expect(typeof p.nota).toBe("string");
+      expect(p.nota.length).toBeLessThanOrEqual(90);
+      expect(p.nota).not.toMatch(/R\$/);
+      expect(Math.abs(p.giro)).toBeLessThanOrEqual(1.6);
+    });
+  });
+
+  test("sem 'fig.' nos cartões (BRAND.md: só em PDF impresso)", () => {
+    const { container } = renderPortfolio();
+    container.querySelectorAll("article").forEach((a) => expect(a.textContent).not.toMatch(/fig\. \d/));
+  });
+
+  test("índice segue a ordem dos cartões e aponta para cada id", () => {
+    renderPortfolio();
+    const links = [...screen.getByRole("navigation", { name: "Na mesa agora" }).querySelectorAll("a")];
+    const cartoes = [...document.querySelectorAll("article")].map((a) => `#${a.id}`);
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(cartoes);
+  });
+
+  test("dado principal conta os projetos com link no ar", () => {
+    renderPortfolio();
+    const noAr = info.portfolio.filter((p) => p.live).length;
+    expect(screen.getByText(`${noAr} de ${info.portfolio.length}`)).not.toBeNull();
+  });
+
+  test("Arrumar a mesa alterna e avisa o estado", () => {
+    renderPortfolio();
+    const botao = screen.getByRole("button", { name: "Arrumar a mesa" });
+    expect(botao.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(botao);
+    expect(screen.getByRole("button", { name: "Bagunçar a mesa" }).getAttribute("aria-pressed")).toBe("true");
   });
 });

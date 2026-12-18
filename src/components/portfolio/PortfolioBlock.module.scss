@@ -1,26 +1,69 @@
+// Caderno de testes: só tokens (marck0101-temas.css). Nada de cor, fonte ou raio fixos.
 .card {
   // Âncora (#id) com folga para o topo: o cartão não cola na borda ao rolar.
   scroll-margin-top: 5rem;
   display: flex;
-  flex-direction: column;
-  height: 100%;
-  background: var(--superficie);
-  border: var(--borda);
-  border-radius: var(--raio);
-  overflow: hidden;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2.5rem 4rem;
 }
 
-.imageContainer {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  border-bottom: var(--borda);
-  background: var(--superficie-2);
+.invertido {
+  flex-direction: row-reverse;
+}
+
+.mesa {
+  flex: 1.35 1 26rem;
+  min-width: 0;
+}
+
+.corpo {
+  flex: 1 1 20rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+// Print colado: borda de papel, fita e giro. Só o print gira; o texto fica reto.
+.print {
+  position: relative;
+  padding: 10px 10px 12px;
+  background: var(--superficie);
+  border: var(--borda);
+  transform: rotate(calc(var(--giro, 0deg) * var(--giro-mesa, 1)));
+  transition: transform 260ms ease;
+
+  &:hover {
+    transform: rotate(0deg);
+  }
+
+  // fita
+  &::before {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    top: -13px;
+    left: 2.5rem;
+    width: 104px;
+    height: 26px;
+    background: var(--dado-grafico);
+    opacity: 0.4;
+    transform: rotate(-3deg);
+    pointer-events: none;
+  }
+}
+
+.invertido .print::before {
+  left: auto;
+  right: 2.75rem;
 }
 
 .image {
+  display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
 }
@@ -34,66 +77,144 @@
   justify-content: center;
   gap: 0.75rem;
   background: var(--superficie-2);
-  border-bottom: var(--borda);
-  color: var(--texto-nota);
+  color: var(--texto-suave);
 }
 
-.corpo {
+// Bilhete: uma frase escrita à mão, com seta subindo para o print
+.bilhete {
   display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  padding: 1.25rem 1.25rem 1.5rem;
-  flex: 1;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.875rem 1.5rem 0;
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-weight: var(--peso-titulo);
+  font-size: 1.3125rem; // 21/28
+  line-height: 1.75rem;
+  color: var(--texto);
+  text-wrap: balance;
+
+  span {
+    max-width: 22.5rem;
+  }
+}
+
+.seta {
+  flex: none;
+  color: var(--destaque);
+}
+
+.invertido .bilhete {
+  flex-direction: row-reverse;
+  text-align: right;
+
+  .seta {
+    transform: scaleX(-1);
+  }
+}
+
+.numero {
+  font-weight: 500;
+  color: var(--texto);
 }
 
 .titulo {
-  font-size: 1.375rem;
-  line-height: 1.3;
+  font-family: var(--fonte-titulo);
+  font-weight: var(--peso-titulo);
+  font-size: clamp(1.6875rem, 3vw, 2.125rem);
+  line-height: 1.2;
+  text-wrap: balance;
 }
 
 .description {
-  font-size: var(--tam-pequeno);
-  line-height: 1.6;
   color: var(--texto-suave);
+}
+
+.destaques {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--texto-suave);
+
+  li {
+    display: flex;
+    gap: 0.625rem;
+
+    &::before {
+      content: "+";
+      color: var(--texto);
+    }
+  }
+}
+
+.comoFoi {
+  display: flex;
+  flex-direction: column;
+
+  ul {
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1rem;
+  }
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
   gap: 1.25rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
-  font-size: 0.95rem;
   font-weight: 500;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
 }
 
 .semLink {
-  font-weight: 400;
-  font-size: var(--tam-pequeno);
-  color: var(--texto-nota);
-}
-
-.destaques,
-.comoFoi ul {
-  margin: 0;
-  padding-left: 1.1rem;
-  font-size: var(--tam-pequeno);
-  line-height: 1.6;
+  font-family: var(--fonte-dado);
+  font-size: var(--tam-rotulo);
   color: var(--texto-suave);
 }
 
-.comoFoi {
-  display: flex;
+// Projetos pessoais: dois por linha, print em cima e texto embaixo
+.compacto {
   flex-direction: column;
-  gap: 0.25rem;
-  margin-top: 0.5rem;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 0.875rem;
 
-  ul {
-    list-style: none;
-    padding-left: 0;
+  .mesa,
+  .corpo {
+    flex: none;
   }
 
-  li + li {
-    margin-top: 0.25rem;
+  .corpo {
+    margin-top: 0.75rem;
+  }
+
+  .image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .titulo {
+    font-size: var(--tam-titulo-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print {
+    transition: none;
   }
 }

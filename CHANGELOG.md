@@ -1,5 +1,16 @@
 # Changelog
 
+## 17/12/2026 · portfólio no estilo Caderno de testes (proposta)
+
+- `/portfolio` vira um "caderno de testes": cada print aparece colado com fita e levemente girado, com um bilhete e uma seta, e o texto ao lado, sempre reto. Os cartões alternam de lado. Os projetos pessoais ficam em dupla, com o print em cima.
+- Abertura nova: título, dado principal "N de M projetos no ar" (conta os cartões com `live`), data da conferência (`paginas.portfolio.conferido`), botão "Arrumar a mesa" (zera o giro, com `aria-pressed`) e o índice "Na mesa agora", com âncoras para cada cartão, na mesma ordem.
+- `conteudo.json`: campos novos `nota` (bilhete, até 90 caracteres, só fato documentado) e `giro` (graus, até 1,6) em cada projeto. O pós-build não usa os dois.
+- Sem "fig. 0N" nos cartões: numeração 01 a 07 em mono (BRAND.md §5).
+- Só tokens: fita em `--dado-grafico`, seta e dado em `--destaque`, bilhete em `--fonte-titulo` itálica. Funciona nos temas Relatório, Relatório escuro, Jornal e Terminal.
+- `sistema-dash-gh.webp`: print novo com os números cobertos e sem o cabeçalho (antes mostrava o nome da empresa e valores de mídia). `blog-marcos.webp`: print do blog atual.
+- Testes novos em `Portfolio.test.js` (bilhete e giro, sem "fig.", ordem do índice, dado principal, botão). Imagens dos cartões passam a declarar 559×349.
+- Visual de referência: Figma "marck0101 — Brand Identity", pág. 03, quadro "Portfólio · Caderno de testes (proposta 17/12/2026)".
+
 ## 15/12/2026 · gestor de tráfego primeiro
 
 - Subtítulo da home (`position`) vira "Gestor de tráfego e programador full stack" (antes "Programador full stack e gestor de tráfego"); reflete também no `<noscript>`, no `llms.txt` e na capa `og-cover.html`.

@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { useLocation } from "react-router-dom";
 import PortfolioBlock from "./PortfolioBlock";
 import { info } from "../../info/Info";
@@ -20,9 +20,16 @@ export function rolarParaHash(hash, doc = document) {
 // Trabalhos de mídia e de site primeiro; os projetos pessoais (campo "pessoal" no JSON) vêm abaixo.
 const trabalhos = info.portfolio.filter((p) => !p.pessoal);
 const pessoais = info.portfolio.filter((p) => p.pessoal);
+const naMesa = [...trabalhos, ...pessoais];
+const noAr = naMesa.filter((p) => p.live).length;
+
+// Índice "Na mesa agora": nome curto (antes do travessão) e situação do projeto
+const nomeCurto = (t) => t.split(" — ")[0];
+const situacao = (p) => (p.live ? "no ar" : p.encerrado ? "fora do ar" : "uso interno");
 
 export default function Portfolio() {
   const { hash } = useLocation();
+  const [reto, setReto] = useState(false);
   useEffect(() => {
     if (!hash) return undefined;
     // um tick depois do primeiro desenho, para o grid já existir
@@ -37,33 +44,77 @@ export default function Portfolio() {
         <link rel="canonical" href="https://marck0101.com.br/portfolio" />
       </Helmet>
       <main className="pagina">
-        <header className="cabecalho">
-          <p className="rotulo">portfólio · {info.portfolio.length} projetos</p>
-          <h1>Projetos de {info.fullName}</h1>
-          <p className="apoio">
-            Sites, sistemas e dashboards que fiz para clientes e para mim. Onde o projeto está no ar, o link leva até ele.
-          </p>
+        <header className={Style.abertura}>
+          <div className={Style.titulo}>
+            <h1>Projetos de {info.fullName}</h1>
+            <p className={Style.apoio}>
+              Sites, sistemas e dashboards que fiz para clientes e para mim. Onde o projeto está no ar, o link leva até ele.
+            </p>
+            <p className={Style.dado}>
+              <span className={Style.numeroGrande}>
+                {noAr} de {naMesa.length}
+              </span>
+              <span className={Style.legenda}>
+                projetos no ar
+                <br />
+                conferi os links em {info.paginas.portfolio.conferido}
+              </span>
+            </p>
+            <button
+              type="button"
+              className={`btn-secundario ${Style.botao}`}
+              aria-pressed={reto}
+              onClick={() => setReto((r) => !r)}
+            >
+              {reto ? "Bagunçar a mesa" : "Arrumar a mesa"}
+            </button>
+          </div>
+
+          <nav className={Style.indice} aria-labelledby="na-mesa">
+            <p id="na-mesa" className={Style.indiceTitulo}>
+              Na mesa agora
+            </p>
+            <ol>
+              {naMesa.map((p, i) => (
+                <li key={p.id}>
+                  <a href={`#${p.id}`}>
+                    <span className={Style.indiceMeta}>{String(i + 1).padStart(2, "0")}</span>
+                    <span className={Style.indiceNome}>{nomeCurto(p.title)}</span>
+                    <span className={Style.indiceMeta}>{situacao(p)}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </header>
 
-        <div className={Style.grid}>
-          {trabalhos.map((project, index) => (
-            <PortfolioBlock key={project.title} index={index + 1} {...project} />
-          ))}
-        </div>
+        <div className={reto ? Style.reto : undefined}>
+          <div className={Style.lista}>
+            {trabalhos.map((project, index) => (
+              <PortfolioBlock key={project.title} index={index + 1} invertido={index % 2 === 1} {...project} />
+            ))}
+          </div>
 
-        {pessoais.length > 0 && (
-          <section aria-labelledby="projetos-pessoais">
-            <header className="cabecalho">
-              <h2 id="projetos-pessoais">Projetos pessoais</h2>
-              <p className="apoio">Feitos por conta própria, fora dos trabalhos de mídia e de site para clientes.</p>
-            </header>
-            <div className={Style.grid}>
-              {pessoais.map((project, index) => (
-                <PortfolioBlock key={project.title} index={trabalhos.length + index + 1} {...project} />
-              ))}
-            </div>
-          </section>
-        )}
+          {pessoais.length > 0 && (
+            <section className={Style.pessoais} aria-labelledby="projetos-pessoais">
+              <header className={Style.pessoaisCabecalho}>
+                <h2 id="projetos-pessoais">Projetos pessoais</h2>
+                <p>Feitos por conta própria, fora dos trabalhos de mídia e de site para clientes.</p>
+              </header>
+              <div className={Style.dupla}>
+                {pessoais.map((project, index) => (
+                  <PortfolioBlock
+                    key={project.title}
+                    index={trabalhos.length + index + 1}
+                    invertido={index % 2 === 1}
+                    compacto
+                    {...project}
+                  />
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
         <p className={`rotulo ${Style.wip}`}>Mais projetos em andamento.</p>
 
         <div className={Style.servicos}>

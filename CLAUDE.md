@@ -52,7 +52,7 @@ Se a marca mudar no blog, copie de novo os dois arquivos abaixo.
 |---|---|---|
 | `/` | `Home` | Hero: foto (fig. 01), nome, cargo, lead + assinatura, lista numerada, serviços, sociais |
 | `/about` | `About` | Seções: quem sou, como eu trabalho (pilares), ferramentas |
-| `/portfolio` | `Portfolio` | Grid de cards de projeto |
+| `/portfolio` | `Portfolio` | Caderno de testes: abertura com dado e índice, cartões alternados (print colado + bilhete), projetos pessoais em dupla |
 | `/gestor-de-trafego` | `ServicePage` | Página de serviço (dados em `info.services.trafego`) — h1 "Marcos Henrique Corrêa — Gestor de Tráfego" |
 | `/programador` | `ServicePage` | Página de serviço (dados em `info.services.programador`) — h1 "Marcos Henrique Corrêa — Programador Full Stack" |
 | `*` | `NotFound` | 404 com noindex |
@@ -93,7 +93,7 @@ src/
     ├── about/About.js              # Seções quem sou / pilares / ferramentas (com Helmet)
     ├── portfolio/
     │   ├── Portfolio.js            # Cabeçalho + grid (com Helmet)
-    │   └── PortfolioBlock.js       # Card: imagem, "fig. 0N · stack", título, descrição, link
+    │   └── PortfolioBlock.js       # Cartão do caderno: print girado com fita, bilhete com seta, "0N · stack", título, texto, links
     ├── services/
     │   ├── ServicePage.js          # /gestor-de-trafego e /programador
     │   └── ServiceLinks.js         # Botões secundários para as páginas de serviço

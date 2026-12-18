@@ -34,7 +34,8 @@
       "path": "/portfolio",
       "titulo": "Portfólio | Marcos Henrique Corrêa — Sites e Dashboards",
       "descricao": "Projetos de Marcos Henrique Corrêa: sites com SEO local, dashboard de marketing (Meta, Google e LinkedIn Ads), blog e apps React. Veja as demos ao vivo.",
-      "atualizado": "2026-11-17"
+      "atualizado": "2026-12-17",
+      "conferido": "17/12/2026"
     }
   },
 
@@ -191,6 +192,8 @@
   "portfolio": [
     {
       "id": "catalogo-servicos",
+      "nota": "Aqui cada serviço tem a própria página. O botão Compartilhar avisa o GA4.",
+      "giro": -1.6,
       "title": "Catálogo de serviços",
       "description": "Site público com os serviços e produtos digitais para negócios locais, feito para ser mandado pelo WhatsApp e encontrado no Google.",
       "destaques": [
@@ -207,6 +210,8 @@
     },
     {
       "id": "landing-page",
+      "nota": "Cada botão de WhatsApp leva um código, para saber de onde veio o contato.",
+      "giro": 1.3,
       "title": "Landing page",
       "description": "Página de destino das campanhas pagas de gestão de tráfego para negócios locais. O objetivo é um só: levar o visitante a pedir um pré-diagnóstico pelo WhatsApp. Estática, em HTML, CSS e JavaScript puros.",
       "destaques": [
@@ -225,6 +230,8 @@
       "live": "https://taismuller-arquiteta.netlify.app",
       "stack": ["HTML", "Tailwind", "SEO local"],
       "id": "tais",
+      "nota": "Uma página para cada cidade atendida, com texto próprio.",
+      "giro": -0.9,
       "imagem": "taismuller-arquiteta"
     },
     {
@@ -244,6 +251,8 @@
       "stack": ["HTML", "CSS", "JavaScript"],
       "pessoal": true,
       "id": "noite-a-dois",
+      "nota": "O jogo não coleta dados.",
+      "giro": -1.2,
       "imagem": "noite-a-dois"
     },
     {
@@ -251,6 +260,8 @@
       "description": "Painel próprio que junta as APIs do Meta Ads, Google Ads e LinkedIn. Substituiu ferramentas pagas de BI.",
       "stack": ["React", "Node.js", "PostgreSQL"],
       "id": "dashboard",
+      "nota": "Cobri os números de propósito. O painel é de uso interno.",
+      "giro": 1.1,
       "comoFoi": [
         { "text": "Dashboards com IA: funcionar não é estar pronto", "href": "https://blog.marck0101.com.br/blog/dashboards-com-ia-checklist-seguranca-ux" }
       ],
@@ -267,6 +278,8 @@
       "live": "https://blog.marck0101.com.br/blog",
       "stack": ["React", "Node.js", "MongoDB"],
       "id": "blog",
+      "nota": "O front e o back moram em repositórios separados. Contei o porquê no blog.",
+      "giro": -1.4,
       "comoFoi": [
         { "text": "Monólito ou dois repositórios? Por que separei front e back do zero", "href": "https://blog.marck0101.com.br/blog/monolito-ou-dois-repositorios-por-que-separei-front-e-back-do-zero" },
         { "text": "Do zero ao ar: DNS, versionamento e deploy", "href": "https://blog.marck0101.com.br/blog/do-zero-ao-ar-dns-versionamento-deploy" },
@@ -291,6 +304,8 @@
       "stack": ["React", "API do TMDB"],
       "pessoal": true,
       "id": "next-movies",
+      "nota": "Dá para filtrar por período, gênero e nota.",
+      "giro": 1.5,
       "imagem": "next-movies"
     },
     {
