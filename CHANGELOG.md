@@ -9,6 +9,7 @@
 - Só tokens: fita em `--dado-grafico`, seta e dado em `--destaque`, bilhete em `--fonte-titulo` itálica. Funciona nos temas Relatório, Relatório escuro, Jornal e Terminal.
 - `sistema-dash-gh.webp`: print novo com os números cobertos e sem o cabeçalho (antes mostrava o nome da empresa e valores de mídia). `blog-marcos.webp`: print do blog atual.
 - Testes novos em `Portfolio.test.js` (bilhete e giro, sem "fig.", ordem do índice, dado principal, botão). Imagens dos cartões passam a declarar 559×349.
+- Home: a legenda da foto perde o "fig. 01" pelo mesmo motivo e fica só "Marcos Henrique Corrêa, Santa Rosa/RS".
 - Visual de referência: Figma "marck0101 — Brand Identity", pág. 03, quadro "Portfólio · Caderno de testes (proposta 17/12/2026)".
 
 ## 15/12/2026 · gestor de tráfego primeiro

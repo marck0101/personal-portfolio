@@ -24,7 +24,7 @@ export default function Home() {
             fetchpriority="high"
           />
           <figcaption className="rotulo">
-            fig. 01 · {info.fullName}, {info.location}
+            {info.fullName}, {info.location}
           </figcaption>
         </figure>
 
