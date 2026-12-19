@@ -36,11 +36,13 @@
 .links {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
   font-size: var(--tam-pequeno);
 
   a,
   .linkBtn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
     color: var(--texto-suave);
 
     &:hover {
@@ -51,6 +53,12 @@
   @media (min-width: 768px) {
     text-align: right;
     align-items: flex-end;
+
+    /* com mouse, a lista fica mais compacta (24 px é o mínimo da WCAG 2.2 AA) */
+    a,
+    .linkBtn {
+      min-height: 28px;
+    }
   }
 }
 

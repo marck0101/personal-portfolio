@@ -1,5 +1,15 @@
 # Changelog
 
+## 19/12/2026 · celular (P-20261219-23)
+
+- Home: fim da rolagem horizontal (184 px em 360, 154 px em 390). A assinatura em negrito tinha `white-space: nowrap` e alargava a página.
+- Cabeçalho no celular: botões de tema ao lado do logo e links em uma linha só (de 150 para 101 px de altura).
+- Foto da home menor no celular, para o nome aparecer na primeira tela.
+- Áreas de toque de 44 px no menu, no rodapé, nos temas do blog, nas redes e no aviso de cookies.
+- Contraste no tema claro: link e botão em tijolo-escuro (`--link`) e texto pequeno em tinta-suave (regra de 01/12/2026). Os tokens de `marck0101-temas.css` não mudaram.
+- `/portfolio`: duas colunas a partir de 768 px e título sem salto quando a fonte carrega (CLS 0,14 → 0,004).
+- Aviso de cookies: o nome lido pelo leitor de tela é o texto do botão (sem `aria-label` diferente).
+
 ## 17/12/2026 · portfólio no estilo Caderno de testes (proposta)
 
 - `/portfolio` vira um "caderno de testes": cada print aparece colado com fita e levemente girado, com um bilhete e uma seta, e o texto ao lado, sempre reto. Os cartões alternam de lado. Os projetos pessoais ficam em dupla, com o print em cima.

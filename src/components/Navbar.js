@@ -44,12 +44,13 @@ export default function Navbar({ darkMode, handleClick, estilo, onEstilo }) {
             </a>
           </li>
           {linksFinais.map(itemDoMenu)}
-          <li className={Style.botoes}>
-            <SkinToggle estilo={estilo} onChange={onEstilo} />
-            {/* Jornal e Terminal têm a cor da época: o claro/escuro só aparece no visual atual */}
-            {estilo === "atual" && <Toggler darkMode={darkMode} handleClick={handleClick} />}
-          </li>
         </ul>
+        {/* Fora da lista: no celular os botões ficam ao lado do logo, e os links na linha de baixo */}
+        <div className={Style.botoes}>
+          <SkinToggle estilo={estilo} onChange={onEstilo} />
+          {/* Jornal e Terminal têm a cor da época: o claro/escuro só aparece no visual atual */}
+          {estilo === "atual" && <Toggler darkMode={darkMode} handleClick={handleClick} />}
+        </div>
       </nav>
     </header>
   );

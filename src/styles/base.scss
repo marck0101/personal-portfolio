@@ -21,6 +21,14 @@
 
   --largura: 1080px;
   --transicao: 200ms ease;
+
+  /* Link e botão. No tema claro o tijolo dá só 3,5:1 no papel: vai o tijolo-escuro (regra de 01/12/2026).
+     O tijolo puro fica no dado principal, na seta e no ponto do logo. */
+  --link: var(--destaque);
+}
+
+:root[data-theme="relatorio"] {
+  --link: var(--destaque-hover);
 }
 
 *,
@@ -72,7 +80,7 @@ h3 {
 }
 
 a {
-  color: var(--destaque);
+  color: var(--link);
   text-decoration: none;
   transition: color var(--transicao);
 }
@@ -115,7 +123,7 @@ button {
   font-size: var(--tam-rotulo);
   line-height: 1.35;
   letter-spacing: 0.02em;
-  color: var(--texto-nota);
+  color: var(--texto-suave);
   text-transform: var(--caixa-rotulo);
 }
 
@@ -145,11 +153,13 @@ button {
 }
 
 .btn-primario {
-  background: var(--destaque);
+  background: var(--link);
   color: var(--sobre-destaque);
-  border: 1px solid var(--destaque);
+  border: 1px solid var(--link);
 
   &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
     background: var(--destaque-hover);
     border-color: var(--destaque-hover);
     color: var(--sobre-destaque);
