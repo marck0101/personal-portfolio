@@ -1,6 +1,5 @@
 import { FaWhatsapp, FaGithub, FaLinkedin } from 'react-icons/fa'
 import conteudo from './conteudo.json'
-import TaisImg from '../img/taismuller-arquiteta.webp'
 import DashImg from '../img/sistema-dash-gh.webp'
 import BlogImg from '../img/blog-marcos.webp'
 import VetImg from '../img/veterinaria-tamires.webp'
@@ -15,7 +14,6 @@ import LandingImg from '../img/landing-page.webp'
 // que o JSON não guarda: ícones (JSX) e imagens (importadas pelo webpack).
 
 const IMAGENS = {
-  'taismuller-arquiteta': TaisImg,
   'jb-imobiliaria': JbImobiliariaImg,
   'noite-a-dois': NoiteADoisImg,
   'sistema-dash-gh': DashImg,

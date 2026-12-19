@@ -164,7 +164,7 @@
         "items": [
           { "name": "Blog com painel administrativo próprio", "detail": "React, Node.js, Express e MongoDB, com pré-renderização para SEO.", "href": "https://blog.marck0101.com.br/blog" },
           { "name": "Dashboard de Marketing Integrado", "detail": "APIs de Meta Ads, Google Ads e LinkedIn em um painel React + PostgreSQL." },
-          { "name": "Site da arquiteta Taís Regina Müller", "detail": "Site institucional com SEO local por cidade, performance e LGPD.", "href": "https://taismuller-arquiteta.netlify.app/" }
+          { "name": "Site para escritório de arquitetura", "detail": "Site institucional com SEO local por cidade, performance e LGPD." }
         ],
         "more": { "to": "/portfolio", "text": "Ver todos os projetos" }
       },
@@ -225,14 +225,14 @@
       "alt": "Topo da landing page de gestão de tráfego pago: título \"Anúncio que você consegue medir, para negócios locais\", botões de WhatsApp e da oferta."
     },
     {
-      "title": "Taís Regina Müller — Arquiteta",
-      "description": "Site para escritório de arquitetura com foco em neuroarquitetura: portfólio de obras, processo e contato. SEO local com página por cidade atendida, dados estruturados e GTM com consentimento (LGPD).",
-      "live": "https://taismuller-arquiteta.netlify.app",
+      "title": "Site para escritório de arquitetura",
+      "description": "Site institucional com portfólio de obras, processo e contato. SEO local com página por cidade atendida, dados estruturados e GTM com consentimento (LGPD).",
+      "semLink": "Projeto de cliente, sem link público.",
       "stack": ["HTML", "Tailwind", "SEO local"],
-      "id": "tais",
+      "id": "site-arquitetura",
       "nota": "Uma página para cada cidade atendida, com texto próprio.",
       "giro": -0.9,
-      "imagem": "taismuller-arquiteta"
+      "semImagem": "projeto de cliente"
     },
     {
       "title": "JB Imobiliária",

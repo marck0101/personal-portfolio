@@ -30,6 +30,8 @@ function PortfolioBlock({
   live,
   source,
   encerrado,
+  semLink = "Projeto interno, sem link público.",
+  semImagem = "imagem em breve",
   title,
   description,
   nota,
@@ -63,7 +65,7 @@ function PortfolioBlock({
           ) : (
             <div className={Style.placeholder}>
               <FaRegImage size={32} aria-hidden="true" />
-              <span className="rotulo">imagem em breve</span>
+              <span className="rotulo">{semImagem}</span>
             </div>
           )}
         </div>
@@ -116,7 +118,7 @@ function PortfolioBlock({
             </a>
           )}
           {encerrado && <span className={Style.semLink}>{encerrado}</span>}
-          {!live && !source && !encerrado && <span className={Style.semLink}>Projeto interno, sem link público.</span>}
+          {!live && !source && !encerrado && <span className={Style.semLink}>{semLink}</span>}
         </div>
       </div>
     </article>

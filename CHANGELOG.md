@@ -1,5 +1,11 @@
 # Changelog
 
+## 19/12/2026 · cartão de arquitetura sem identificar a cliente (variante)
+
+- Nome, link e print da cliente saem de `/portfolio`, de `/programador`, do JSON-LD e do llms.txt.
+- A âncora do cartão passa a ser `#site-arquitetura` (o catálogo não usa a antiga).
+- Campos opcionais do cartão: `semLink` e `semImagem`, com o texto que aparece no lugar.
+
 ## 19/12/2026 · celular (P-20261219-23)
 
 - Home: fim da rolagem horizontal (184 px em 360, 154 px em 390). A assinatura em negrito tinha `white-space: nowrap` e alargava a página.

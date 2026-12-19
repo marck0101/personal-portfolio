@@ -13,7 +13,7 @@ const IDS_DO_CONTRATO = [
   "landing-page",
   "blog",
   "dashboard",
-  "tais",
+  "site-arquitetura",
   "noite-a-dois",
   "next-movies",
 ];
@@ -113,6 +113,20 @@ describe("links novos", () => {
       const slug = c.href.replace("https://servicos.marck0101.com.br/servicos/", "");
       expect(SERVICOS).toContain(slug);
     });
+  });
+});
+
+describe("cliente sem nome (19/12/2026)", () => {
+  test("nome e endereço da cliente não aparecem no conteúdo do site", () => {
+    expect(JSON.stringify(conteudo)).not.toMatch(/taismuller|regina|m[uü]ller/i);
+  });
+
+  test("o cartão explica a falta de link e de print", () => {
+    renderPortfolio();
+    const card = document.getElementById("site-arquitetura");
+    expect(card.textContent).toContain("Projeto de cliente, sem link público.");
+    expect(card.querySelector("img")).toBeNull();
+    expect(card.querySelector("a")).toBeNull();
   });
 });
 
