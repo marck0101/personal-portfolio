@@ -44,26 +44,22 @@
     position: absolute;
     z-index: 1;
     top: -13px;
-    left: 2.5rem;
+    left: var(--fita-esq, 2.5rem);
+    right: var(--fita-dir, auto);
     width: 104px;
     height: 26px;
-    background: var(--dado-grafico);
-    opacity: 0.4;
+    background: var(--fita);
+    opacity: var(--fita-opacidade);
     transform: rotate(-3deg);
     pointer-events: none;
   }
-}
-
-.invertido .print::before {
-  left: auto;
-  right: 2.75rem;
 }
 
 .image {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: var(--proporcao, 16 / 10);
   object-fit: cover;
   object-position: top center;
 }
@@ -202,10 +198,6 @@
 
   .corpo {
     margin-top: 0.75rem;
-  }
-
-  .image {
-    aspect-ratio: 16 / 9;
   }
 
   .titulo {

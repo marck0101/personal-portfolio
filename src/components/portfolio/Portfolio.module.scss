@@ -95,10 +95,16 @@
 
 .indiceNome {
   flex: 1;
+  min-width: 0;
   font-weight: 500;
+  /* um nome por linha, a partir de 360 px */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .indiceMeta {
+  flex: none;
   font-family: var(--fonte-dado);
   font-size: 0.8125rem;
   color: var(--texto-suave);

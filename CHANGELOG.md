@@ -1,5 +1,15 @@
 # Changelog
 
+## 22/12/2026 · acabamento do Caderno de testes (PR #18)
+
+- Prints sem corte: cada cartão tem o campo `proporcao` ([largura, altura]) e o `<img>` recebe `width`/`height` na mesma proporção, sem salto de layout. Catálogo e landing 16/10; arquitetura 1350/577; dashboard 1350/589; blog 1029/606; Noite a Dois e Next Movies 16/9.
+- Cartão de arquitetura: título "Site de escritório de arquitetura", sem nome, link ou cidade da cliente. Volta o print, cortando os 68 px do topo, onde aparecia o nome; o arquivo passa a se chamar `escritorio-arquitetura.webp`. No lugar do link: "Projeto no ar. Nome e link só com autorização da cliente."
+- Campo novo `noAr`: conta no "N de 7" e na situação do índice, separado do link (`live`). O cartão de arquitetura conta como no ar sem ter link.
+- Fita: variável `--fita` em `base.scss` (#C9D2BF no claro, #7A8B6F no escuro, opacidade 0.88). Jornal e Terminal seguem com `--dado-grafico` (opacidade 0.4). Posição por cartão no campo `fita` ({ "left" } ou { "right" }).
+- Índice "Na mesa agora": campo `curto`, um nome por linha (sem quebra a partir de 360 px).
+- Textos mais curtos no catálogo, na landing e no blog; destaques que repetiam o bilhete saíram; "Como foi feito" do blog fica com 2 posts. A página caiu de 7.798 para 7.132 px em 390.
+- Links conferidos em 22/12/2026: 8 de 8 com 200. Resultado: 6 de 7 no ar.
+
 ## 19/12/2026 · cartão de arquitetura sem identificar a cliente (variante)
 
 - Nome, link e print da cliente saem de `/portfolio`, de `/programador`, do JSON-LD e do llms.txt.

@@ -9,6 +9,10 @@
   /* constantes da marca: não variam por tema */
   --marca-tijolo: #D9542B; /* ponto do logo: sempre tijolo */
 
+  /* fita dos prints do portfólio (Caderno de testes, 22/12/2026): mate-claro no claro */
+  --fita: #C9D2BF;
+  --fita-opacidade: 0.88;
+
   /* escala tipográfica (BRAND.md §5) */
   --tam-display: clamp(2.5rem, 6vw, 4rem);     /* 64/72 */
   --tam-titulo-1: clamp(2rem, 4.5vw, 2.5rem);  /* 40/48 */
@@ -223,4 +227,15 @@ button {
     max-width: 680px;
     color: var(--texto-suave);
   }
+}
+
+/* Fita do portfólio por tema: mate no escuro; Jornal e Terminal seguem com --dado-grafico */
+[data-theme="relatorio-escuro"] {
+  --fita: #7A8B6F;
+}
+
+[data-theme="jornal"],
+[data-theme="bbs"] {
+  --fita: var(--dado-grafico);
+  --fita-opacidade: 0.4;
 }

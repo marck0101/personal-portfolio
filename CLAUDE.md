@@ -35,7 +35,7 @@ Se a marca mudar no blog, copie de novo os dois arquivos abaixo.
 
 **Regras**
 - Componentes só leem tokens: `var(--fundo)`, `var(--texto)`, `var(--destaque)`, `var(--borda)`, `var(--raio)` etc. Nada de cor, fonte ou raio fixos.
-  Única exceção: `--marca-tijolo` (ponto do logo, sempre tijolo), definido em `base.scss`.
+  Exceções: `--marca-tijolo` (ponto do logo, sempre tijolo) e `--fita` / `--fita-opacidade` (fita dos prints do portfólio, por tema), definidos em `base.scss`.
 - Fontes (Google Fonts, `<link>` no `index.html`): Fraunces 600 (títulos), IBM Plex Sans 400/500 (texto), IBM Plex Mono 400/500 (números, datas, rótulos).
 - Um acento só (`--destaque`, tijolo): link, dado principal e botão primário. No máximo um `.btn-primario` por bloco.
 - Números, datas e rótulos sempre em mono (`.rotulo`, `.dado`). "fig. 0N" só em figura de verdade (foto, print de projeto), nunca em seção de texto.
@@ -169,7 +169,7 @@ info = {
 | 8 | Catálogo de serviços (`#catalogo-servicos`) | https://servicos.marck0101.com.br | — | placeholder | Next.js, React, TypeScript, Tailwind, Vercel (repo `marck0101/catalog0101`) |
 | 9 | Landing page (`#landing-page`) | https://lp.marck0101.com.br | — | placeholder | HTML/CSS/JS puros, GTM + Clarity com consentimento, Netlify (repo `marck0101/LP-marketing`) |
 | 0 | Noite a Dois | https://noite-a-dois.marck0101.com.br/ | — | ✅ `noite-a-dois.png` | HTML/CSS/JS puros, Vercel (repo `marck0101/Noite-a-dois`) |
-| 1 | Taís Regina Müller — Arquiteta | https://taismuller-arquiteta.netlify.app | — | ✅ `taismuller-arquiteta.png` | HTML, Tailwind (compilado), Netlify, GTM (repo `marck0101/portfolio-arquitetura`) |
+| 1 | Site de escritório de arquitetura (`#site-arquitetura`) | no ar, mas sem link nem nome no site (regra de 02/12/2026: nome só com autorização escrita da cliente; `noAr: true`) | — | ✅ `escritorio-arquitetura.webp` (topo de 68 px cortado) | HTML, Tailwind (compilado), Netlify, GTM |
 | 1b | JB Imobiliária | fora do ar desde 27/11/2026 (campo `encerrado`, sem link) | — | ✅ `jb-imobiliaria.png` (print de 2026-11-17) | Next.js 16, TypeScript, SEO/GEO, Vercel (repo `marck0101/front-jb-imobiliaria`) |
 | 2 | Dashboard de Marketing Integrado | — | — | ✅ `sistema-dash-gh.png` | React, Node.js, PostgreSQL |
 | 3 | Blog — Marcos Henrique | https://blog.marck0101.com.br | — | ✅ `blog-marcos.png` | Blog pessoal |
@@ -177,7 +177,7 @@ info = {
 | 5 | Next Movies | https://filmes-lancamentos-atualizados.netlify.app | — | ✅ `next-movies.png` (print de 2026-11-16) | React, API do TMDB, Netlify (repo `marck0101/my-portfolio`) |
 | ~~6~~ | ~~Lista de Tarefas com Autenticação~~ (oculto em 2026-11-16, comentado no `Info.js` e no `<noscript>`, removido do JSON-LD) | https://atual-lista-tarefas.netlify.app | — | `ToDoList.png` | React, Firebase, Firestore |
 
-**Âncoras (contrato com o catálogo):** cada cartão tem `id` no JSON (`catalogo-servicos`, `landing-page`, `blog`, `dashboard`, `veterinaria-tamires`, `jb-imobiliaria`, `tais`, `noite-a-dois`, `next-movies`). Não renomeie. Campos opcionais do cartão: `destaques[]` (lista) e `comoFoi[{text,href}]` (posts do blog, só publicados). Páginas de serviço aceitam `catalogo{title,items[{text,href}]}`.
+**Âncoras (contrato com o catálogo):** cada cartão tem `id` no JSON (`catalogo-servicos`, `landing-page`, `blog`, `dashboard`, `veterinaria-tamires`, `jb-imobiliaria`, `site-arquitetura` (antes `tais`; o catálogo não usa), `noite-a-dois`, `next-movies`). Não renomeie. Campos opcionais do cartão: `destaques[]` (lista, sem repetir o bilhete), `comoFoi[{text,href}]` (posts do blog, só publicados), `noAr` (conta no "N de 7"; independe de `live`), `curto` (nome no índice), `proporcao` ([largura, altura] do print), `fita` ({ "left" } ou { "right" }), `semLink` e `semImagem`. Páginas de serviço aceitam `catalogo{title,items[{text,href}]}`.
 
 **Nota:** Nenhum projeto tem `source` (repositórios privados). Projetos com `image: null` exibem placeholder neutro ("imagem em breve"); sem `live` nem `source`, o card diz "Projeto interno, sem link público." Quando a imagem chegar: importar em `Info.js` e substituir `null` pela variável importada.
 
@@ -314,12 +314,12 @@ Claude Code edita → `git add` + `git commit` + `git push origin main` → Netl
 | 2026-06-03 | Limpeza pós-sessão: metrics/ deletada, react-microsoft-clarity removido, rodapé dinâmico, source null handling, og-cover.html criado |
 | 2026-06-03 | Conteúdo: bio e position atualizados; descrições nos 6 cards do portfólio; aria-label no CookieBanner; focus-visible global ($purple); React.memo em EmojiBullet e SocialIcon; I1 (selfII→self5A) já resolvido na sessão anterior |
 | 2026-06-03 | Portfólio atualizado com 6 novos projetos reais; PortfolioBlock com placeholder para image:null |
-| 2026-06-03 | Imagens adicionadas para 3 projetos (Tais Müller, Dashboard, Veterinária); ToDoList.png vinculada à Lista de Tarefas; placeholder com título para Sistema de Chamados e Next Movies |
+| 2026-06-03 | Imagens adicionadas para 3 projetos (arquitetura, Dashboard, Veterinária); ToDoList.png vinculada à Lista de Tarefas; placeholder com título para Sistema de Chamados e Next Movies |
 | 2026-06-10 | Meta tag de verificação do Google Search Console adicionada ao `index.html` + registro TXT criado no Netlify DNS; Meta Pixel standalone removido (duplicava tags já existentes no GTM) |
 | 2026-06-10 | Auditoria SEO/GEO: JSON-LD reescrito com os 6 projetos reais; meta tags geo (geo.region/placename/position, ICBM) e GeoCoordinates/knowsAbout no schema Person; og-image.png (1200×630) gerado a partir do og-cover.html; bloco `<noscript>` com bio/skills/projetos para crawlers de IA sem JS; sitemap.xml com lastmod atualizado |
 | 2026-10-06 | SEO para busca pelo nome: ProfilePage/Person com @id compartilhado com o blog, nome completo em title/H1, canonical único por rota (data-rh), preload do LCP, fonte não bloqueante, links cruzados com o blog |
 | 2026-10-06 | Projeto Noite a Dois adicionado (Info.js, JSON-LD ItemList, noscript); rota `*` com NotFound + noindex (soft 404); logo "Js" da Navbar deixou de ser `<h1>`; títulos dos cards viraram `<h2>`; `<h1>` sr-only em About/Portfolio (`SrOnlyHeading`) |
-| 2026-10-07 | Projeto da arquiteta renomeado para "Taís Regina Müller — Arquiteta" (nome correto; antes "Tais L. Müller") |
+| 2026-10-07 | Projeto da arquiteta renomeado (nome correto da cliente; hoje o cartão não mostra o nome) |
 | 2026-10-07 | Estratégia de busca por nome + profissão: páginas `/gestor-de-trafego` e `/programador` (`components/services/ServicePage.js`), posicionamento "Programador Full Stack & Gestor de Tráfego" em title/H2/miniBio/JSON-LD (`hasOccupation`), links internos no miniBio e rodapé, sitemap atualizado |
 | 2026-11-16 | Padronização com a marca marck0101 ("Relatório de campo"): tokens e BRAND.md copiados do blog, fontes Fraunces/IBM Plex, logo "m" + favicon SVG + ícone, temas `relatorio`/`relatorio-escuro` no lugar do dark mode por classe, Home/About/Portfólio/Serviços/Cookies/Privacidade/404 refeitos só com tokens, rodapé com assinatura e link da política, textos reescritos na voz da marca (sem emoji, gradiente ou terminal), og-cover/og-image refeitos. Removidos: variables.modules.scss, App.module.scss, Terminal, EmojiBullet, IconLink, SrOnlyHeading |
 | 2026-11-16 | Estilos de época iguais ao blog: menu Visual atual / Jornal / Terminal (`SkinToggle`, `utils/tema.js`, `styles/temas-epoca.scss`, fontes próprias); tokens `jornal`/`bbs` corrigidos com os valores reais do `raiz.css` (também em `blog/_marca`); "fig." removido das seções de texto do Sobre |
@@ -327,4 +327,5 @@ Claude Code edita → `git add` + `git commit` + `git push origin main` → Netl
 | 2026-11-17 | SEO/GEO para IAs: textos movidos para `src/info/conteudo.json`; `scripts/pos-build.js` gera HTML próprio por rota (title, canonical, OG, JSON-LD, `<noscript>` com o conteúdo), `sitemap.xml` com lastmod e `llms.txt`; `robots.txt` com bots de IA; `public/sitemap.xml` estático removido |
 | 2026-11-27 | JB Imobiliária e Veterinária Tamires saíram do ar: link "live" removido (card, destaque da home, JSON-LD, noscript e llms.txt); novo campo `encerrado` mostra "Site fora do ar" no card; imagem e descrição mantidas como registro |
 | 2026-11-27 | Link "Serviços" (https://servicos.marck0101.com.br, `servicosUrl` no JSON) na Navbar, no rodapé, no `<noscript>` e no llms.txt; `sameAs` do Person padronizado (LinkedIn, GitHub, blog, serviços); `/llm.txt` redireciona 301 para `/llms.txt` (`public/_redirects`, Netlify). |
+| 2026-12-22 | Caderno de testes (PR #18): prints na proporção de cada um, cartão de arquitetura sem identificar a cliente com print cortado e `noAr`, fita `--fita`, índice com nome curto, textos mais curtos. Ver CHANGELOG |
 | 2026-12-06 | Cabeçalhos de segurança no `netlify.toml` (antes só havia o HSTS padrão do Netlify): nosniff, DENY, Referrer-Policy, Permissions-Policy, CSP mínima aplicada e CSP completa em Report-Only para conferir no console antes de aplicar (auditoria SEG-PP-01) |

@@ -21,11 +21,12 @@ export function rolarParaHash(hash, doc = document) {
 const trabalhos = info.portfolio.filter((p) => !p.pessoal);
 const pessoais = info.portfolio.filter((p) => p.pessoal);
 const naMesa = [...trabalhos, ...pessoais];
-const noAr = naMesa.filter((p) => p.live).length;
+// "no ar" tem campo próprio: o cartão de arquitetura está no ar, mas sem link (cliente não autorizou o nome)
+const noAr = naMesa.filter((p) => p.noAr).length;
 
-// Índice "Na mesa agora": nome curto (antes do travessão) e situação do projeto
-const nomeCurto = (t) => t.split(" — ")[0];
-const situacao = (p) => (p.live ? "no ar" : p.encerrado ? "fora do ar" : "uso interno");
+// Índice "Na mesa agora": nome curto (campo "curto"; sem ele, o título antes do travessão) e situação
+const nomeCurto = (p) => p.curto || p.title.split(" — ")[0];
+const situacao = (p) => (p.noAr ? "no ar" : p.encerrado ? "fora do ar" : "uso interno");
 
 export default function Portfolio() {
   const { hash } = useLocation();
@@ -79,7 +80,7 @@ export default function Portfolio() {
                 <li key={p.id}>
                   <a href={`#${p.id}`}>
                     <span className={Style.indiceMeta}>{String(i + 1).padStart(2, "0")}</span>
-                    <span className={Style.indiceNome}>{nomeCurto(p.title)}</span>
+                    <span className={Style.indiceNome}>{nomeCurto(p)}</span>
                     <span className={Style.indiceMeta}>{situacao(p)}</span>
                   </a>
                 </li>

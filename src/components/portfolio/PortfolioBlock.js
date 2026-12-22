@@ -36,6 +36,8 @@ function PortfolioBlock({
   description,
   nota,
   giro = 0,
+  proporcao = [16, 10],
+  fita,
   destaques = [],
   comoFoi = [],
   stack = [],
@@ -43,13 +45,23 @@ function PortfolioBlock({
   compacto = false,
 }) {
   const numero = String(index).padStart(2, "0");
+  // Cada print na proporção dele (campo "proporcao": [largura, altura]); width/height do <img> acompanham, sem salto de layout
+  const [pw, ph] = proporcao;
+  const altura = Math.round((559 * ph) / pw);
+  // Fita: posição por cartão (campo "fita": { "left": "38px" } ou { "right": "44px" })
+  const estiloPrint = { "--giro": `${giro}deg`, "--proporcao": `${pw} / ${ph}` };
+  if (fita && fita.left) estiloPrint["--fita-esq"] = fita.left;
+  if (fita && fita.right) {
+    estiloPrint["--fita-esq"] = "auto";
+    estiloPrint["--fita-dir"] = fita.right;
+  }
   const Titulo = compacto ? "h3" : "h2";
   const classes = [Style.card, invertido && Style.invertido, compacto && Style.compacto].filter(Boolean).join(" ");
 
   return (
     <article className={classes} id={id}>
       <div className={Style.mesa}>
-        <div className={Style.print} style={{ "--giro": `${giro}deg` }}>
+        <div className={Style.print} style={estiloPrint}>
           {image ? (
             <img
               src={image}
@@ -60,7 +72,7 @@ function PortfolioBlock({
               fetchpriority={index === 1 ? "high" : undefined}
               decoding="async"
               width="559"
-              height="349"
+              height={altura}
             />
           ) : (
             <div className={Style.placeholder}>
