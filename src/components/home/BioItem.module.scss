@@ -19,7 +19,7 @@ a.item:hover {
 
 .num {
   font-size: var(--tam-dado);
-  color: var(--texto-nota);
+  color: var(--texto-suave);
   transition: color var(--transicao);
 }
 
@@ -28,6 +28,6 @@ a.item:hover {
 }
 
 .seta {
-  color: var(--texto-nota);
+  color: var(--texto-suave);
   transition: color var(--transicao);
 }

@@ -1,5 +1,43 @@
 # Changelog
 
+## 22/12/2026 · acabamento do Caderno de testes (PR #18)
+
+- Prints sem corte: cada cartão tem o campo `proporcao` ([largura, altura]) e o `<img>` recebe `width`/`height` na mesma proporção, sem salto de layout. Catálogo e landing 16/10; arquitetura 1350/577; dashboard 1350/589; blog 1029/606; Noite a Dois e Next Movies 16/9.
+- Cartão de arquitetura: título "Site de escritório de arquitetura", sem nome, link ou cidade da cliente. Volta o print, cortando os 68 px do topo, onde aparecia o nome; o arquivo passa a se chamar `escritorio-arquitetura.webp`. No lugar do link: "Projeto no ar. Nome e link só com autorização da cliente."
+- Campo novo `noAr`: conta no "N de 7" e na situação do índice, separado do link (`live`). O cartão de arquitetura conta como no ar sem ter link.
+- Fita: variável `--fita` em `base.scss` (#C9D2BF no claro, #7A8B6F no escuro, opacidade 0.88). Jornal e Terminal seguem com `--dado-grafico` (opacidade 0.4). Posição por cartão no campo `fita` ({ "left" } ou { "right" }).
+- Índice "Na mesa agora": campo `curto`, um nome por linha (sem quebra a partir de 360 px).
+- Textos mais curtos no catálogo, na landing e no blog; destaques que repetiam o bilhete saíram; "Como foi feito" do blog fica com 2 posts. A página caiu de 7.798 para 7.132 px em 390.
+- Links conferidos em 22/12/2026: 8 de 8 com 200. Resultado: 6 de 7 no ar.
+
+## 19/12/2026 · cartão de arquitetura sem identificar a cliente (variante)
+
+- Nome, link e print da cliente saem de `/portfolio`, de `/programador`, do JSON-LD e do llms.txt.
+- A âncora do cartão passa a ser `#site-arquitetura` (o catálogo não usa a antiga).
+- Campos opcionais do cartão: `semLink` e `semImagem`, com o texto que aparece no lugar.
+
+## 19/12/2026 · celular (P-20261219-23)
+
+- Home: fim da rolagem horizontal (184 px em 360, 154 px em 390). A assinatura em negrito tinha `white-space: nowrap` e alargava a página.
+- Cabeçalho no celular: botões de tema ao lado do logo e links em uma linha só (de 150 para 101 px de altura).
+- Foto da home menor no celular, para o nome aparecer na primeira tela.
+- Áreas de toque de 44 px no menu, no rodapé, nos temas do blog, nas redes e no aviso de cookies.
+- Contraste no tema claro: link e botão em tijolo-escuro (`--link`) e texto pequeno em tinta-suave (regra de 01/12/2026). Os tokens de `marck0101-temas.css` não mudaram.
+- `/portfolio`: duas colunas a partir de 768 px e título sem salto quando a fonte carrega (CLS 0,14 → 0,004).
+- Aviso de cookies: o nome lido pelo leitor de tela é o texto do botão (sem `aria-label` diferente).
+
+## 17/12/2026 · portfólio no estilo Caderno de testes (proposta)
+
+- `/portfolio` vira um "caderno de testes": cada print aparece colado com fita e levemente girado, com um bilhete e uma seta, e o texto ao lado, sempre reto. Os cartões alternam de lado. Os projetos pessoais ficam em dupla, com o print em cima.
+- Abertura nova: título, dado principal "N de M projetos no ar" (conta os cartões com `live`), data da conferência (`paginas.portfolio.conferido`), botão "Arrumar a mesa" (zera o giro, com `aria-pressed`) e o índice "Na mesa agora", com âncoras para cada cartão, na mesma ordem.
+- `conteudo.json`: campos novos `nota` (bilhete, até 90 caracteres, só fato documentado) e `giro` (graus, até 1,6) em cada projeto. O pós-build não usa os dois.
+- Sem "fig. 0N" nos cartões: numeração 01 a 07 em mono (BRAND.md §5).
+- Só tokens: fita em `--dado-grafico`, seta e dado em `--destaque`, bilhete em `--fonte-titulo` itálica. Funciona nos temas Relatório, Relatório escuro, Jornal e Terminal.
+- `sistema-dash-gh.webp`: print novo com os números cobertos e sem o cabeçalho (antes mostrava o nome da empresa e valores de mídia). `blog-marcos.webp`: print do blog atual.
+- Testes novos em `Portfolio.test.js` (bilhete e giro, sem "fig.", ordem do índice, dado principal, botão). Imagens dos cartões passam a declarar 559×349.
+- Home: a legenda da foto perde o "fig. 01" pelo mesmo motivo e fica só "Marcos Henrique Corrêa, Santa Rosa/RS".
+- Visual de referência: Figma "marck0101 — Brand Identity", pág. 03, quadro "Portfólio · Caderno de testes (proposta 17/12/2026)".
+
 ## 15/12/2026 · gestor de tráfego primeiro
 
 - Subtítulo da home (`position`) vira "Gestor de tráfego e programador full stack" (antes "Programador full stack e gestor de tráfego"); reflete também no `<noscript>`, no `llms.txt` e na capa `og-cover.html`.

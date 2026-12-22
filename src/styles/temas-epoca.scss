@@ -258,3 +258,25 @@
   font-size: calc(var(--tam-titulo-3) * 1.35);
   line-height: 1.15;
 }
+
+/* Celular: o menu destes temas é em caixa alta; letra menor para caber em uma linha só */
+@media (max-width: 767px) {
+  [data-theme="jornal"] .skin-nav {
+    justify-content: space-between;
+    gap: 0 0.5rem;
+  }
+
+  [data-theme="jornal"] .skin-header .skin-link {
+    font-size: 12px;
+    letter-spacing: 0.03em;
+  }
+
+  [data-theme="bbs"] .skin-nav {
+    justify-content: space-between;
+    gap: 0 0.25rem;
+  }
+
+  [data-theme="bbs"] .skin-header .skin-link {
+    font-size: 17px;
+  }
+}

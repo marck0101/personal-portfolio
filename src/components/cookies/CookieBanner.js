@@ -32,16 +32,16 @@ export default function CookieBanner() {
           Uso cookies para medir as visitas deste site (Google Analytics,
           Microsoft Clarity e Meta Pixel). Você escolhe: aceitar todos ou só os
           essenciais para o site funcionar.{" "}
-          <button className={Style.policyLink} aria-label="Abrir política de privacidade" onClick={() => document.getElementById("privacy-policy-modal").showModal()}>
+          <button className={Style.policyLink} onClick={() => document.getElementById("privacy-policy-modal").showModal()}>
             Política de Privacidade
           </button>
           .
         </p>
         <div className={Style.actions}>
-          <button className="btn-secundario" aria-label="Aceitar apenas cookies essenciais" onClick={acceptEssential}>
+          <button className="btn-secundario" onClick={acceptEssential}>
             Só essenciais
           </button>
-          <button className="btn-primario" aria-label="Aceitar todos os cookies" onClick={acceptAll}>
+          <button className="btn-primario" onClick={acceptAll}>
             Aceitar todos
           </button>
         </div>

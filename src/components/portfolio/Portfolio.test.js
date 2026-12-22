@@ -1,5 +1,5 @@
 import React from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import Portfolio, { rolarParaHash } from "./Portfolio";
@@ -13,7 +13,7 @@ const IDS_DO_CONTRATO = [
   "landing-page",
   "blog",
   "dashboard",
-  "tais",
+  "site-arquitetura",
   "noite-a-dois",
   "next-movies",
 ];
@@ -99,7 +99,7 @@ describe("links novos", () => {
 
   test("Como foi feito só aponta para posts publicados", () => {
     const posts = info.portfolio.flatMap((p) => (p.comoFoi || []).map((c) => c.href));
-    expect(posts.length).toBe(4);
+    expect(posts.length).toBe(3);
     posts.forEach((h) => {
       const slug = h.replace("https://blog.marck0101.com.br/blog/", "");
       expect(POSTS_PUBLICADOS).toContain(slug);
@@ -113,6 +113,31 @@ describe("links novos", () => {
       const slug = c.href.replace("https://servicos.marck0101.com.br/servicos/", "");
       expect(SERVICOS).toContain(slug);
     });
+  });
+});
+
+describe("cliente sem nome (19/12/2026)", () => {
+  test("nome e endereço da cliente não aparecem no conteúdo do site", () => {
+    expect(JSON.stringify(conteudo)).not.toMatch(/taismuller|regina|m[uü]ller/i);
+  });
+
+  test("o cartão explica a falta de link e mostra o print sem o nome", () => {
+    renderPortfolio();
+    const card = document.getElementById("site-arquitetura");
+    expect(card.textContent).toContain("Projeto no ar. Nome e link só com autorização da cliente.");
+    expect(card.querySelector("h2").textContent).toBe("Site de escritório de arquitetura");
+    const img = card.querySelector("img");
+    expect(img).not.toBeNull();
+    // print cortado: 1350x645 menos os 68 px do topo, onde aparecia o nome
+    expect(img.getAttribute("width")).toBe("559");
+    expect(img.getAttribute("height")).toBe(String(Math.round((559 * 577) / 1350)));
+    expect(card.querySelector("a")).toBeNull();
+  });
+
+  test("o cartão de arquitetura conta como no ar, mesmo sem link", () => {
+    const arq = info.portfolio.find((p) => p.id === "site-arquitetura");
+    expect(arq.noAr).toBe(true);
+    expect(arq.live).toBeUndefined();
   });
 });
 
@@ -131,5 +156,100 @@ describe("sprint 14/12/2026", () => {
     expect(secao.querySelector("#blog")).toBeNull();
     const blog = document.getElementById("blog");
     expect(blog.compareDocumentPosition(secao) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe("caderno de testes (17/12/2026)", () => {
+  test("todo projeto visível tem bilhete curto e giro de até 1,6 grau", () => {
+    info.portfolio.forEach((p) => {
+      expect(typeof p.nota).toBe("string");
+      expect(p.nota.length).toBeLessThanOrEqual(90);
+      expect(p.nota).not.toMatch(/R\$/);
+      expect(Math.abs(p.giro)).toBeLessThanOrEqual(1.6);
+    });
+  });
+
+  test("sem 'fig.' nos cartões (BRAND.md: só em PDF impresso)", () => {
+    const { container } = renderPortfolio();
+    container.querySelectorAll("article").forEach((a) => expect(a.textContent).not.toMatch(/fig\. \d/));
+  });
+
+  test("índice segue a ordem dos cartões e aponta para cada id", () => {
+    renderPortfolio();
+    const links = [...screen.getByRole("navigation", { name: "Na mesa agora" }).querySelectorAll("a")];
+    const cartoes = [...document.querySelectorAll("article")].map((a) => `#${a.id}`);
+    expect(links.map((a) => a.getAttribute("href"))).toEqual(cartoes);
+  });
+
+  test("dado principal conta os projetos no ar (campo noAr)", () => {
+    renderPortfolio();
+    const noAr = info.portfolio.filter((p) => p.noAr).length;
+    expect(noAr).toBe(6);
+    expect(screen.getByText(`${noAr} de ${info.portfolio.length}`)).not.toBeNull();
+  });
+
+  test("Arrumar a mesa alterna e avisa o estado", () => {
+    renderPortfolio();
+    const botao = screen.getByRole("button", { name: "Arrumar a mesa" });
+    expect(botao.getAttribute("aria-pressed")).toBe("false");
+    fireEvent.click(botao);
+    expect(screen.getByRole("button", { name: "Bagunçar a mesa" }).getAttribute("aria-pressed")).toBe("true");
+  });
+});
+
+describe("ajustes de 22/12/2026", () => {
+  const PROPORCOES = {
+    "catalogo-servicos": [16, 10],
+    "landing-page": [16, 10],
+    "site-arquitetura": [1350, 577],
+    dashboard: [1350, 589],
+    blog: [1029, 606],
+    "noite-a-dois": [16, 9],
+    "next-movies": [16, 9],
+  };
+
+  test("cada print usa a própria proporção, com width e height iguais a ela", () => {
+    renderPortfolio();
+    Object.entries(PROPORCOES).forEach(([id, [w, h]]) => {
+      const img = document.getElementById(id).querySelector("img");
+      expect(img.getAttribute("height")).toBe(String(Math.round((559 * h) / w)));
+      expect(img.closest("div").style.getPropertyValue("--proporcao")).toBe(`${w} / ${h}`);
+    });
+  });
+
+  test("índice com um nome curto por projeto", () => {
+    renderPortfolio();
+    const nomes = Array.from(document.querySelectorAll("nav ol li a")).map((a) => a.children[1].textContent);
+    expect(nomes).toEqual([
+      "Catálogo de serviços",
+      "Landing page",
+      "Escritório de arquitetura",
+      "Dashboard de Marketing",
+      "Blog",
+      "Noite a Dois",
+      "Next Movies",
+    ]);
+  });
+
+  test("a fita de cada cartão fica na posição do desenho", () => {
+    renderPortfolio();
+    const pos = (id) => {
+      const st = document.getElementById(id).querySelector("img").closest("div").style;
+      return [st.getPropertyValue("--fita-esq"), st.getPropertyValue("--fita-dir")];
+    };
+    expect(pos("catalogo-servicos")).toEqual(["38px", ""]);
+    expect(pos("landing-page")).toEqual(["auto", "44px"]);
+    expect(pos("site-arquitetura")).toEqual(["52%", ""]);
+    expect(pos("blog")).toEqual(["auto", "60px"]);
+  });
+
+  test("destaques não repetem o bilhete", () => {
+    info.portfolio.forEach((p) => {
+      (p.destaques || []).forEach((d) => {
+        if (p.nota) expect(p.nota.toLowerCase()).not.toContain(d.toLowerCase().slice(0, 30));
+      });
+    });
+    const cat = info.portfolio.find((p) => p.id === "catalogo-servicos");
+    expect(cat.destaques.join(" ")).not.toMatch(/Compartilhar/);
   });
 });

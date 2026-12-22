@@ -5,38 +5,52 @@
 .nav {
   max-width: var(--largura);
   margin: 0 auto;
-  padding: 1rem;
+  padding: 0.5rem 1rem 0.25rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1.5rem;
+  gap: 0 1.75rem;
 
   @media (min-width: 768px) {
-    padding: 1.25rem 1.5rem;
+    flex-wrap: nowrap;
+    padding: 1rem 1.5rem;
   }
 }
 
 .links {
   display: flex;
   align-items: center;
-  gap: 0.25rem 1.25rem;
   flex-wrap: wrap;
+  gap: 0 1.25rem;
+  /* celular: linha própria, abaixo do logo e dos botões */
+  order: 1;
+  flex-basis: 100%;
 
   @media (min-width: 768px) {
-    gap: 1.75rem;
+    order: 0;
+    flex-basis: auto;
+    margin-left: auto;
+    gap: 0 1.75rem;
   }
 }
 
 .botoes {
   display: flex;
   gap: 0.5rem;
+
+  button[aria-label],
+  button[aria-expanded] {
+    min-width: 44px;
+    min-height: 44px;
+  }
 }
 
 .link {
   position: relative;
-  display: inline-block;
-  padding: 0.25rem 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--texto-suave);
@@ -54,7 +68,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    bottom: -2px;
+    bottom: 8px;
     height: 2px;
     background: var(--destaque);
   }
