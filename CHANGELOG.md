@@ -1,5 +1,9 @@
 # Changelog
 
+## 22/12/2026 · print antigo da cliente removido
+
+- Sai `src/img/taismuller-arquiteta.png` (pedido do Marcos). O site não usava o arquivo, mas o nome dele identificava a cliente. O print em uso é `escritorio-arquitetura.webp`.
+
 ## 22/12/2026 · acabamento do Caderno de testes (PR #18)
 
 - Prints sem corte: cada cartão tem o campo `proporcao` ([largura, altura]) e o `<img>` recebe `width`/`height` na mesma proporção, sem salto de layout. Catálogo e landing 16/10; arquitetura 1350/577; dashboard 1350/589; blog 1029/606; Noite a Dois e Next Movies 16/9.
