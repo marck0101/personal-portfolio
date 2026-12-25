@@ -1,5 +1,14 @@
 # Changelog
 
+## 25/12/2026 · T6 · aceite único dos quatro sites, desligado por variável
+
+- Pedido T6 da fila de conversão, empilhado sobre o PR #21 (T7). Fica **desligado** até a decisão D2 do Marcos: só liga com `REACT_APP_CONSENT_SHARED=1` no build da Netlify, junto com os outros três sites.
+- Cookie `m0101_consent` em `.marck0101.com.br` (`Path=/`, 180 dias, `SameSite=Lax`, `Secure`), valor `v1|AAAA-MM-DD|a1d0` (versão, data da escolha, análise sim/não, anúncios reservado e sempre `d0`). A escolha feita em qualquer um dos quatro sites vale para os outros; revogar num vale para todos.
+- Ligado: sem cookie = "não" e banner aberto; Recusar com o mesmo destaque de Aceitar; texto do banner e da política igual nos quatro; só análise (`ad_storage`, `ad_user_data` e `ad_personalization` negados); a chave antiga não vira aceite; `?notrack=1` continua vencendo.
+- Desligado (padrão), tudo igual a antes. Formato, como ligar e o que muda: `CLAUDE.md`, "Aceite único dos quatro sites".
+- No site principal, com a variável ligada: o aceite deixa de liberar anúncios (hoje "Aceitar todos" libera `ad_*`), o banner vira "Recusar"/"Aceitar" com o mesmo estilo (hoje "Aceitar todos" tem mais destaque), o rodapé ganha "Preferências de cookies" (não existia), revogar para GTM e Clarity na hora (`window.disableAnalytics`) e a política ganha a seção 7.
+- **Testes:** `src/utils/consentimentoUnico.test.js` (formato e bloco ES5 do `index.html`), `src/info/aceiteUnicoIndexHtml.test.js` e `src/components/cookies/CookieBanner.test.js`. Build conferido: sem a variável o `index.html` sai com `__aceiteUnico=!1` e o texto novo não entra no bundle.
+
 ## 25/12/2026 · T7 · navegador do autor
 
 - `?notrack=1` em qualquer página marca o navegador (localStorage `analytics-optout`, a mesma chave do blog): GTM, GA4, Pixel e Clarity não carregam nem com "Aceitar todos", e o `dataLayer` passa a ser uma lista que não guarda nada (nenhum evento do site, como `skin_toggle` ou os de contato, fica registrado). Vale para todas as páginas até abrir uma com `?notrack=0`. Código em `public/index.html`, antes do Consent Mode.

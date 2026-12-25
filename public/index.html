@@ -215,6 +215,26 @@
         }
         window.dataLayer = dlMudo
       }
+      // Aceite único dos quatro sites (cookie m0101_consent em .marck0101.com.br; formato em
+      // src/utils/consentimentoUnico.js, igual no blog, no catálogo e na LP). Desligado por padrão:
+      // só com REACT_APP_CONSENT_SHARED=1 no build (o CRA troca o marcador; sem a variável, vale false).
+      window.__aceiteUnico = '%REACT_APP_CONSENT_SHARED%' === '1'
+      // Bloco "Aceite único" (ES5, igual ao do catálogo e da LP): window.m0101Consent = { parse, read, attrs, write }
+      var m0101Consent=(function(){var N='m0101_consent',V='v1',D='.marck0101.com.br',MAX=15552000,DIA=864e5;
+      function ymd(d){return d.toISOString().slice(0,10);}
+      function parse(raw,now){if(typeof raw!=='string')return null;var p=raw.split('|');if(p.length!==3||p[0]!==V)return null;
+      if(!/^\d{4}-\d{2}-\d{2}$/.test(p[1]))return null;var q=Date.parse(p[1]+'T00:00:00Z');if(isNaN(q)||ymd(new Date(q))!==p[1])return null;
+      var idade=(now||new Date()).getTime()-q;if(idade<-DIA||idade>MAX*1000)return null;if(!/^([a-z][01])+$/.test(p[2]))return null;
+      var pares=p[2].match(/../g);return {analytics:pares.indexOf('a1')>-1,ads:pares.indexOf('d1')>-1,date:p[1]};}
+      function read(str,now){var best=null,parts=String(str==null?'':str).split(';');for(var i=0;i<parts.length;i++){var j=parts[i].indexOf('=');
+      if(j<0||parts[i].slice(0,j).replace(/^\s+|\s+$/g,'')!==N)continue;var c=parse(parts[i].slice(j+1).replace(/^\s+|\s+$/g,''),now);if(!c)continue;
+      if(!best||c.date>best.date||(c.date===best.date&&!c.analytics))best=c;}return best;}
+      function attrs(h,pr){h=String(h);var dom=h==='marck0101.com.br'||h.slice(-17)==='.marck0101.com.br';
+      return '; Path=/; Max-Age='+MAX+'; SameSite=Lax'+(dom?'; Domain='+D:'')+(pr==='https:'?'; Secure':'');}
+      function write(analytics,doc,loc,now){now=now||new Date();var v=V+'|'+ymd(now)+'|a'+(analytics?1:0)+'d0';
+      try{doc.cookie=N+'='+v+attrs(loc.hostname,loc.protocol);}catch(e){}return parse(v,now);}
+      return {parse:parse,read:read,attrs:attrs,write:write};})();
+      window.m0101Consent=m0101Consent;
       window.dataLayer = window.dataLayer || []
       function gtag() {
         dataLayer.push(arguments)
@@ -281,10 +301,12 @@
         function enableAnalyticsVendors() {
           if (!IS_PROD || window.__autorSemMedicao) return
           if (typeof gtag === 'function') {
+            // Aceite único: só análise; anúncios continuam negados (a mais restrita, até a decisão D2)
+            var ads = window.__aceiteUnico ? 'denied' : 'granted'
             gtag('consent', 'update', {
-              ad_storage: 'granted',
-              ad_user_data: 'granted',
-              ad_personalization: 'granted',
+              ad_storage: ads,
+              ad_user_data: ads,
+              ad_personalization: ads,
               analytics_storage: 'granted',
             })
           }
@@ -295,11 +317,31 @@
         // Exposto para o CookieBanner React chamar após consentimento
         window.enableAnalytics = enableAnalyticsVendors
 
+        // Aceite único: revogar (Recusar pelo rodapé) para a medição na hora, sem recarregar
+        window.disableAnalytics = function () {
+          if (!window.__aceiteUnico) return
+          if (typeof gtag === 'function') {
+            gtag('consent', 'update', {
+              ad_storage: 'denied',
+              ad_user_data: 'denied',
+              ad_personalization: 'denied',
+              analytics_storage: 'denied',
+            })
+          }
+          if (window._clarityLoaded && typeof window.clarity === 'function') window.clarity('stop')
+        }
+
         function enableVendors() {
           if (!IS_PROD || window.__autorSemMedicao) return
           // Sem "Aceitar todos" nada de medição carrega (nenhuma requisição a Google, Meta ou Microsoft)
           var consent = null
-          try { consent = localStorage.getItem('cookieConsent') } catch (e) {}
+          if (window.__aceiteUnico) {
+            // Só o cookie novo vale (a escolha de qualquer um dos quatro sites); a chave antiga não vira aceite
+            var unico = window.m0101Consent.read(document.cookie)
+            consent = unico && unico.analytics ? 'all' : null
+          } else {
+            try { consent = localStorage.getItem('cookieConsent') } catch (e) {}
+          }
           if (consent === 'all') {
             enableAnalyticsVendors()
           }
