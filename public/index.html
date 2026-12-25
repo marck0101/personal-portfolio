@@ -191,8 +191,30 @@
     <!-- SEO:jsonld-rota (preenchido por scripts/pos-build.js) -->
 
 
-    <!-- Consent Mode (v2) + dataLayer stub -->
+    <!-- Navegador do autor + Consent Mode (v2) + dataLayer stub -->
     <script>
+      // Navegador do autor (mesmo recurso do blog): abrir qualquer página com ?notrack=1
+      // marca este navegador (localStorage "analytics-optout") e ele deixa de carregar GTM,
+      // GA4, Clarity e Pixel e de empurrar eventos, em todas as páginas; ?notrack=0 desfaz.
+      window.isAuthorBrowser = function () {
+        try {
+          var param = new URLSearchParams(location.search).get('notrack')
+          if (param === '1') localStorage.setItem('analytics-optout', '1')
+          else if (param === '0') localStorage.removeItem('analytics-optout')
+          return localStorage.getItem('analytics-optout') === '1'
+        } catch (e) {
+          return false
+        }
+      }
+      window.__autorSemMedicao = window.isAuthorBrowser()
+      if (window.__autorSemMedicao) {
+        // dataLayer que não guarda nada: nenhum evento do site (skin_toggle, contato etc.) fica registrado
+        var dlMudo = []
+        dlMudo.push = function () {
+          return 0
+        }
+        window.dataLayer = dlMudo
+      }
       window.dataLayer = window.dataLayer || []
       function gtag() {
         dataLayer.push(arguments)
@@ -257,7 +279,7 @@
         // Antes, o GTM subia sempre com Consent Mode negado, mas a tag do Pixel no GTM
         // não respeita o Consent Mode e disparava PageView sem consentimento (27/11/2026).
         function enableAnalyticsVendors() {
-          if (!IS_PROD) return
+          if (!IS_PROD || window.__autorSemMedicao) return
           if (typeof gtag === 'function') {
             gtag('consent', 'update', {
               ad_storage: 'granted',
@@ -274,7 +296,7 @@
         window.enableAnalytics = enableAnalyticsVendors
 
         function enableVendors() {
-          if (!IS_PROD) return
+          if (!IS_PROD || window.__autorSemMedicao) return
           // Sem "Aceitar todos" nada de medição carrega (nenhuma requisição a Google, Meta ou Microsoft)
           var consent = null
           try { consent = localStorage.getItem('cookieConsent') } catch (e) {}
