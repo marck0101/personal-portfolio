@@ -1,5 +1,6 @@
 import { FaWhatsapp, FaGithub, FaLinkedin } from 'react-icons/fa'
 import conteudo from './conteudo.json'
+import { resolverLink, chaveDoLink } from './contato'
 import ArquiteturaImg from '../img/escritorio-arquitetura.webp'
 import DashImg from '../img/sistema-dash-gh.webp'
 import BlogImg from '../img/blog-marcos.webp'
@@ -35,10 +36,18 @@ const ICONES = {
 export const info = {
   ...conteudo,
   // O link do WhatsApp usa o marcador {whatsapp}, trocado pelo número único do JSON
+  // Link "{wa:chave}" no JSON vira o WhatsApp com a mensagem e o ref daquele item
+  // (conteudo.json "contato", src/info/contato.js); "contato" guarda a chave para o evento
   socials: conteudo.socials.map((s) => ({
     ...s,
-    link: s.link.replace('{whatsapp}', conteudo.whatsapp),
+    link: resolverLink(s.link),
+    contato: chaveDoLink(s.link),
     icon: ICONES[s.label],
+  })),
+  miniBio: conteudo.miniBio.map((m) => ({
+    ...m,
+    link: resolverLink(m.link),
+    contato: chaveDoLink(m.link),
   })),
   // Projeto com "oculto": true no JSON não aparece em lugar nenhum
   portfolio: conteudo.portfolio

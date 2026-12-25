@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { FaWhatsapp, FaLinkedin, FaEnvelope } from "react-icons/fa";
 import { info } from "../../info/Info";
+import { linkEmail, linkWhatsApp } from "../../info/contato";
+import { registrarContato } from "../../utils/medicao";
 import Style from "./ServicePage.module.scss";
 
 const SITE = "https://marck0101.com.br";
@@ -33,10 +35,11 @@ function pageSchema(service) {
   };
 }
 
-const whatsapp = info.socials.find((s) => s.label === "whatsapp")?.link;
 const linkedin = info.socials.find((s) => s.label === "LinkedIn")?.link;
 
 export default function ServicePage({ service }) {
+  // Chaves de conteudo.json "contato.itens": dão a mensagem, o ref, page_type e link_location
+  const { topo, fim } = service.contato;
   return (
     <>
       <Helmet>
@@ -58,6 +61,21 @@ export default function ServicePage({ service }) {
           </h1>
           <p className={Style.tagline}>{service.title}</p>
           <p className="apoio">{service.lead}</p>
+          {/* Pedido de contato já no cabeçalho: antes os botões só apareciam no fim da página.
+              Único .btn-primario do bloco (o do fim fica no bloco "Quer conversar"). */}
+          <div className={Style.heroCta}>
+            <a
+              href={linkWhatsApp(topo)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primario"
+              data-contato={topo}
+              onClick={() => registrarContato("whatsapp", topo)}
+            >
+              <FaWhatsapp aria-hidden="true" /> {info.contato.botaoTopo}
+            </a>
+            <p className={Style.heroApoio}>{info.contato.apoioTopo}</p>
+          </div>
         </header>
 
         <section className={Style.grid}>
@@ -144,16 +162,27 @@ export default function ServicePage({ service }) {
           <h2 className={Style.blockTitle}>Quer conversar sobre o seu caso?</h2>
           <p className={Style.ctaText}>Respondo por WhatsApp, e-mail ou LinkedIn.</p>
           <div className={Style.ctaButtons}>
-            {whatsapp && (
-              <a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn-primario">
-                <FaWhatsapp aria-hidden="true" /> WhatsApp
-              </a>
-            )}
-            <a href={`mailto:${info.email}`} className="btn-secundario">
+            <a
+              href={linkWhatsApp(fim)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-primario"
+              data-contato={fim}
+              onClick={() => registrarContato("whatsapp", fim)}
+            >
+              <FaWhatsapp aria-hidden="true" /> WhatsApp
+            </a>
+            <a href={linkEmail()} className="btn-secundario" onClick={() => registrarContato("email", fim)}>
               <FaEnvelope aria-hidden="true" /> E-mail
             </a>
             {linkedin && (
-              <a href={linkedin} target="_blank" rel="noopener noreferrer" className="btn-secundario">
+              <a
+                href={linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secundario"
+                onClick={() => registrarContato("linkedin", fim)}
+              >
                 <FaLinkedin aria-hidden="true" /> LinkedIn
               </a>
             )}
