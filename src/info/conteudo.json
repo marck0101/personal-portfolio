@@ -22,7 +22,7 @@
       "path": "/",
       "titulo": "Marcos Henrique Corrêa | Gestor de Tráfego e Tracking",
       "descricao": "Marcos Henrique Corrêa, gestor de tráfego e tracking, com base em desenvolvimento. Google, Meta e LinkedIn Ads. Santa Rosa/RS e todo o Brasil.",
-      "atualizado": "2026-12-14"
+      "atualizado": "2026-12-25"
     },
     "sobre": {
       "path": "/about",
@@ -43,8 +43,25 @@
     { "link": "/gestor-de-trafego", "text": "Tráfego pago no Google Ads, Meta Ads e LinkedIn Ads, com o tracking conferido antes do primeiro real." },
     { "link": "/programador", "text": "Sites, sistemas e dashboards em React e Node.js, prontos para ser encontrados e medidos." },
     { "link": "https://blog.marck0101.com.br/blog", "text": "No blog eu mostro o processo: o que funcionou, o que não funcionou e os números." },
-    { "link": "mailto:marck.mhc@gmail.com?subject=Contato%20pelo%20portf%C3%B3lio", "text": "Quer conversar sobre o seu caso? Me mande um e-mail." }
+    { "link": "{wa:home}", "text": "Quer conversar sobre o seu caso? Peça o pré-diagnóstico gratuito pelo WhatsApp." }
   ],
+
+  "contato": {
+    "_leia": "Mensagens de WhatsApp com referência por página, no mesmo formato da LP (content/whatsapp.json): \"<prefixo> (ref: <ref>). <pedido>\". page_type e link_location seguem nos eventos whatsapp_click e contact do dataLayer (src/utils/medicao.js). Não renomeie um ref já publicado: ele liga a conversa à origem.",
+    "prefixo": "Olá! Vim pelo site marck0101.com.br",
+    "alternativaEmail": "Prefere e-mail?",
+    "assuntoEmail": "Contato pelo site",
+    "botaoTopo": "Pedir o pré-diagnóstico gratuito",
+    "apoioTopo": "Abre o WhatsApp com a mensagem pronta. Depois do pré-diagnóstico você não precisa contratar nada.",
+    "itens": {
+      "home": { "ref": "site-home", "page_type": "home", "link_location": "home_lista", "pedido": "Quero o pré-diagnóstico gratuito da minha presença no Google, dos anúncios e do site." },
+      "sociais": { "ref": "site-sociais", "page_type": "home", "link_location": "sociais", "pedido": "Quero conversar sobre o meu caso." },
+      "trafego-topo": { "ref": "site-trafego-topo", "page_type": "servico_trafego", "link_location": "hero", "pedido": "Quero o pré-diagnóstico gratuito da minha presença no Google, dos anúncios e do site." },
+      "trafego-fim": { "ref": "site-trafego-fim", "page_type": "servico_trafego", "link_location": "cta_final", "pedido": "Quero conversar sobre tráfego pago para o meu negócio." },
+      "programador-topo": { "ref": "site-programador-topo", "page_type": "servico_programador", "link_location": "hero", "pedido": "Quero o pré-diagnóstico gratuito do meu site e da minha presença no Google." },
+      "programador-fim": { "ref": "site-programador-fim", "page_type": "servico_programador", "link_location": "cta_final", "pedido": "Quero conversar sobre um site ou sistema para o meu negócio." }
+    }
+  },
 
   "temasBlog": {
     "titulo": "No blog, por tema",
@@ -58,7 +75,7 @@
   },
 
   "socials": [
-    { "label": "whatsapp", "link": "https://wa.me/{whatsapp}?text=Ol%C3%A1%2C+vim+atrav%C3%A9s+do+seu+portf%C3%B3lio" },
+    { "label": "whatsapp", "link": "{wa:sociais}" },
     { "label": "Github", "link": "https://github.com/marck0101" },
     { "label": "LinkedIn", "link": "https://www.linkedin.com/in/marcos-henrique-corrêa-618392209/" }
   ],
@@ -78,8 +95,9 @@
 
   "services": {
     "trafego": {
+      "contato": { "topo": "trafego-topo", "fim": "trafego-fim" },
       "path": "/gestor-de-trafego",
-      "atualizado": "2026-11-28",
+      "atualizado": "2026-12-25",
       "seoTitle": "Marcos Henrique Corrêa | Gestor de Tráfego Google e Meta Ads",
       "seoDescription": "Marcos Henrique Corrêa, gestor de tráfego há mais de 3 anos em Google, Meta e LinkedIn Ads. Campanhas, rastreamento (GTM, CAPI) e dashboards de resultado.",
       "eyebrow": "Gestor de Tráfego",
@@ -138,8 +156,9 @@
       }
     },
     "programador": {
+      "contato": { "topo": "programador-topo", "fim": "programador-fim" },
       "path": "/programador",
-      "atualizado": "2026-12-22",
+      "atualizado": "2026-12-25",
       "seoTitle": "Marcos Henrique Corrêa | Programador Full Stack React e Node",
       "seoDescription": "Marcos Henrique Corrêa, programador full stack: sites, sistemas web, integrações com APIs e dashboards em React, Node.js, TypeScript, PostgreSQL e MongoDB.",
       "eyebrow": "Programador Full Stack",
