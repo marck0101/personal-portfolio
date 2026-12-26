@@ -9,6 +9,13 @@
 - Testes: `ServicePage.test.js`, `utils/medicao.test.js` e casos novos em `Home.test.js` (href com número e ref, eventos com e sem consentimento). Conferência de viewport manual com Playwright.
 - "ROAS de ~35x" e "CPA de R$ 3,70" não foram mexidos (decisão D3 do Marcos).
 
+## 25/12/2026 · T7 · navegador do autor
+
+- `?notrack=1` em qualquer página marca o navegador (localStorage `analytics-optout`, a mesma chave do blog): GTM, GA4, Pixel e Clarity não carregam nem com "Aceitar todos", e o `dataLayer` passa a ser uma lista que não guarda nada (nenhum evento do site, como `skin_toggle` ou os de contato, fica registrado). Vale para todas as páginas até abrir uma com `?notrack=0`. Código em `public/index.html`, antes do Consent Mode.
+- Domínio: nada mudou. A medição já era restrita por lista exata (`marck0101.com.br` e `www.marck0101.com.br`); a prévia da Netlify não mede. Agora isso tem teste.
+- A regra de consentimento não mudou.
+- Teste novo: `src/info/medicaoIndexHtml.test.js` roda os scripts do `public/index.html` com domínio e query string controlados.
+
 ## 22/12/2026 · print antigo da cliente removido
 
 - Sai `src/img/taismuller-arquiteta.png` (pedido do Marcos). O site não usava o arquivo, mas o nome dele identificava a cliente. O print em uso é `escritorio-arquitetura.webp`.

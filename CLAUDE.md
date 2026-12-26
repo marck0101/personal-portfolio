@@ -294,7 +294,7 @@ img-port.png, img-port-light.png
 | Publish directory | `build` |
 | Deploy trigger | Push automático via SSH — `git push origin main` |
 | Tempo de deploy | ~1-2 minutos após o push |
-| Analytics | GTM (`GTM-KSZJXTHM`) + Clarity (`lyju0gbkv7`) — apenas em produção, após consentimento. Meta Pixel disparado via tags do próprio GTM, sem código standalone |
+| Analytics | GTM (`GTM-KSZJXTHM`) + Clarity (`lyju0gbkv7`) — apenas em produção (`marck0101.com.br`/`www`), após consentimento e fora do navegador do autor (`?notrack=1` marca, `?notrack=0` desfaz). Meta Pixel disparado via tags do próprio GTM, sem código standalone |
 | Sitemap | https://marck0101.com.br/sitemap.xml |
 | Search Console | Verificado via meta tag (`google-site-verification`) em `index.html` + registro TXT no DNS (Netlify DNS) |
 | Cabeçalhos de segurança | `netlify.toml` (`[[headers]]`): nosniff, `X-Frame-Options: DENY`, Referrer-Policy, Permissions-Policy, CSP mínima aplicada (`frame-ancestors`/`base-uri`/`object-src`/`form-action`) e CSP completa em `Content-Security-Policy-Report-Only`. Ao incluir um host novo de terceiros (tag nova no GTM), acrescente na Report-Only |
