@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import Style from "./Footer.module.scss";
 import Logo from "./Logo";
 import { info } from "../info/Info";
+import { abrirPreferenciasCookies } from "./cookies/CookieBanner";
+import { aceiteUnicoLigado } from "../utils/consentimentoUnico";
 
 function openPrivacy() {
   document.getElementById("privacy-policy-modal")?.showModal();
@@ -43,6 +45,13 @@ export default function Footer() {
               Política de privacidade
             </button>
           </li>
+          {aceiteUnicoLigado() && (
+            <li>
+              <button type="button" className={Style.linkBtn} onClick={abrirPreferenciasCookies}>
+                Preferências de cookies
+              </button>
+            </li>
+          )}
         </ul>
       </div>
       <p className={`rotulo ${Style.copy}`}>
