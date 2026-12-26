@@ -27,6 +27,22 @@
   max-width: 720px;
 }
 
+/* Pedido de pré-diagnóstico no cabeçalho, visível sem rolar (390 e 1280 px) */
+.heroCta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin-top: 1.25rem;
+}
+
+.heroApoio {
+  font-size: var(--tam-pequeno);
+  color: var(--texto-suave);
+  max-width: 360px;
+  margin: 0;
+}
+
 .grid {
   display: grid;
   grid-template-columns: 1fr;

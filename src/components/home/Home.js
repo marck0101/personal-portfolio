@@ -5,6 +5,11 @@ import SocialIcon from "./SocialIcon";
 import { info } from "../../info/Info";
 import { Helmet } from "react-helmet-async";
 import ServiceLinks from "../services/ServiceLinks";
+import { linkEmail } from "../../info/contato";
+import { registrarContato } from "../../utils/medicao";
+
+// Método do evento "contact" por rede (só WhatsApp e LinkedIn contam como contato)
+const METODO_SOCIAL = { whatsapp: "whatsapp", LinkedIn: "linkedin" };
 
 export default function Home() {
   return (
@@ -39,10 +44,21 @@ export default function Home() {
           <ol className={Style.lista}>
             {info.miniBio.map((bio, index) => (
               <li key={bio.link}>
-                <BioItem index={index + 1} text={bio.text} link={bio.link} />
+                <BioItem
+                  index={index + 1}
+                  text={bio.text}
+                  link={bio.link}
+                  onClick={bio.contato ? () => registrarContato("whatsapp", bio.contato) : undefined}
+                />
               </li>
             ))}
           </ol>
+          <p className={Style.alternativa}>
+            {info.contato.alternativaEmail}{" "}
+            <a href={linkEmail()} onClick={() => registrarContato("email", "home")}>
+              {info.email}
+            </a>
+          </p>
 
           <nav className={Style.temas} aria-label={info.temasBlog.titulo}>
             <h3 className="rotulo">{info.temasBlog.titulo}</h3>
@@ -66,6 +82,11 @@ export default function Home() {
                   link={social.link}
                   icon={social.icon}
                   label={social.label}
+                  onClick={
+                    METODO_SOCIAL[social.label]
+                      ? () => registrarContato(METODO_SOCIAL[social.label], "sociais")
+                      : undefined
+                  }
                 />
               ))}
             </div>
