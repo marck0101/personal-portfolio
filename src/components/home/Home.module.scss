@@ -76,6 +76,20 @@
   }
 }
 
+/* Alternativa ao WhatsApp do item "Quer conversar": e-mail, em texto secundário */
+.alternativa {
+  font-size: var(--tam-pequeno);
+  color: var(--texto-suave);
+  margin: 0 0 0.5rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--link);
+  }
+}
+
 .temas {
   margin: 0.5rem 0;
 

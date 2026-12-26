@@ -1,5 +1,14 @@
 # Changelog
 
+## 25/12/2026 · contato no topo e medido (T3)
+
+- `/gestor-de-trafego` e `/programador`: botão "Pedir o pré-diagnóstico gratuito" (WhatsApp com mensagem pronta) no cabeçalho, visível sem rolar em 390 e 1280 px. É o único `.btn-primario` do cabeçalho; o do bloco final ("Quer conversar sobre o seu caso?") continua, cada um no seu bloco.
+- Home: o item 04 ("Quer conversar sobre o seu caso?") vai para o WhatsApp do pré-diagnóstico; o e-mail fica logo abaixo da lista, como alternativa ("Prefere e-mail?").
+- Mensagens de WhatsApp com referência por página, no formato da LP: `Olá! Vim pelo site marck0101.com.br (ref: site-…). <pedido>`. Fonte única em `conteudo.json` (`contato`); links `{wa:chave}` no JSON; montagem em `src/info/contato.js`. Refs: `site-home`, `site-sociais`, `site-trafego-topo`, `site-trafego-fim`, `site-programador-topo`, `site-programador-fim`.
+- Eventos no dataLayer (`src/utils/medicao.js`), só com `cookieConsent === "all"`: `whatsapp_click` {link_location, page_type, ref} e `contact` {method: whatsapp | email | linkedin, link_location, page_type, ref}. O GTM-KSZJXTHM já tem as tags GA4 desses dois eventos (evento personalizado) e nenhum gatilho de clique que envie os mesmos eventos ao GA4, então não há contagem dobrada.
+- Testes: `ServicePage.test.js`, `utils/medicao.test.js` e casos novos em `Home.test.js` (href com número e ref, eventos com e sem consentimento). Conferência de viewport manual com Playwright.
+- "ROAS de ~35x" e "CPA de R$ 3,70" não foram mexidos (decisão D3 do Marcos).
+
 ## 25/12/2026 · T6 · aceite único dos quatro sites, desligado por variável
 
 - Pedido T6 da fila de conversão, empilhado sobre o PR #21 (T7). Fica **desligado** até a decisão D2 do Marcos: só liga com `REACT_APP_CONSENT_SHARED=1` no build da Netlify, junto com os outros três sites.
