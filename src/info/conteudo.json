@@ -130,7 +130,6 @@
         "_regra": "Só métricas de eficiência (ROAS/CPA). Receita, verba e volume absolutos ficam de fora: sem o tamanho da conta e o período, parecem baixos.",
         "note": "Fonte: contas de Google Ads que gerenciei, 5 ao mesmo tempo, ao longo de 17 meses.",
         "items": [
-          { "segment": "Turismo e agenciamento", "value": "ROAS de ~35x", "detail": "CPA de R$ 3,70" },
           { "segment": "E-commerce fitness", "value": "ROAS de 17x a 18,7x", "detail": "conforme a linha de produto" },
           { "segment": "Hotelaria de luxo (5 estrelas)", "value": "ROAS global de 7,4x", "detail": "Hotel Ads com ROAS de 83x" },
           { "segment": "Tecnologia B2B (ERP)", "value": "CPA de R$ 468", "detail": "por lead qualificado" },
