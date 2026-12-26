@@ -1,5 +1,11 @@
 # Changelog
 
+## 26/12/2026 · sem o caso de turismo (ROAS de ~35x e CPA de R$ 3,70)
+
+- Decisão D3 do Marcos (26/12): o número sai até confirmar de qual conta veio e se pode ser divulgado, como já foi feito na LP (#12), no catálogo (#36) e no post "De dev a gestor" (blog-backend #113).
+- `/gestor-de-trafego`, bloco "Resultados": sai o item "Turismo e agenciamento". Ficam os outros quatro. "Turismo" continua na lista de segmentos atendidos, sem número.
+- Teste: `src/info/resultados.test.js` barra "35x" e "3,70" no `conteudo.json`.
+
 ## 25/12/2026 · contato no topo e medido (T3)
 
 - `/gestor-de-trafego` e `/programador`: botão "Pedir o pré-diagnóstico gratuito" (WhatsApp com mensagem pronta) no cabeçalho, visível sem rolar em 390 e 1280 px. É o único `.btn-primario` do cabeçalho; o do bloco final ("Quer conversar sobre o seu caso?") continua, cada um no seu bloco.
